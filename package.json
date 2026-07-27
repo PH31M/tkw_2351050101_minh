@@ -1,0 +1,25 @@
+{
+  "name": "minh",
+  "version": "1.0.0",
+  "description": "npm init -y\r npm install tailwindcss @tailwindcss/cli",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PH31M/tkw_2351050101_minh.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/PH31M/tkw_2351050101_minh/issues"
+  },
+  "homepage": "https://github.com/PH31M/tkw_2351050101_minh#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
