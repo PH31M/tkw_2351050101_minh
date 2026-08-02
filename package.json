@@ -1,9 +1,10 @@
 {
   "name": "minh",
   "version": "1.0.0",
-  "description": "npm init -y\r npm install tailwindcss @tailwindcss/cli",
+  "description": "Phần mềm quản lý sinh viên dành cho giảng viên, xây dựng giao diện bằng Tailwind CSS.",
   "main": "index.js",
   "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css",
     "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -11,8 +12,12 @@
     "type": "git",
     "url": "git+https://github.com/PH31M/tkw_2351050101_minh.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "student-management",
+    "tailwindcss",
+    "web-ui"
+  ],
+  "author": "Minh",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/PH31M/tkw_2351050101_minh/issues"

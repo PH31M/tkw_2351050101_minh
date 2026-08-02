@@ -2,6 +2,7 @@
 
 npm init -y
 npm install tailwindcss @tailwindcss/cli
+npm run build
 
 # Sản Phẩm lựa chọn
 Quản lý sinh viên dành cho giảng viên
@@ -14,51 +15,51 @@ Trong đó:
 # Bảng giá trị
 | Vai trò | Giá trị đọc trong Figma | Tên Token | Class Tailwind |
 |:--------|:------------------------|:----------|:---------------|
-| Màu thương hiệu chính | 09347a | --color-brand-600 | dg-brand-600 |
-| Màu nhấn | 007dc3 | --color-accent-500 | --color-accent-500 |
+| Màu thương hiệu chính | #09347A | --color-brand-600 | bg-brand-600 / text-brand-600 |
+| Màu nhấn | #007DC3 | --color-accent-500 | bg-accent-500 / text-accent-500 |
 | chữ chính | 111928 | --color-ink | text-ink |
 | Chữ phụ | 6B7280 | --color-muted | text-muted |
-| Nền trang | FFFFFF | --color-surface | border-line |
+| Nền trang | FFFFFF | --color-surface | bg-surface |
 | Viền | E5E7EB | --color-line | border-line |
-| Phông tiêu đề | Poppins Bold | --color-line | font-body |
+| Phông tiêu đề | Poppins Bold | --font-display | font-display |
 | Phông nội dung | Inter | --font-body | font-body |
-| H1 / H2 / H3 |  |  | text-5xl … |
-| Padding dọc section |  |  | py-24 |
+| H1 / H2 / H3 | 48px / 36px / 24px | --text-h1 / --text-h2 / --text-h3 | text-h1 / text-h2 / text-h3 |
+| Padding dọc section | 96px | --spacing-section-y | py-section-y |
 | Bo góc thẻ | 16px | --radius-card | rounded-card |
 
 
 # Màu
 Chọn màu : Màu thương hiệu -> Xanh nước biển
---color-brand-50:
---color-brand-100:
---color-brand-600:
---color-brand-700:
---color-brand-900:
+--color-brand-50: #EFF8FF;
+--color-brand-100: #D9EEFF;
+--color-brand-600: #09347A;
+--color-brand-700: #062B66;
+--color-brand-900: #031B3F;
 
 Màu nhấn : 
---color-accent-300:
---color-accent-400:
---color-accent-500:
+--color-accent-300: #67D4FF;
+--color-accent-400: #26B6E8;
+--color-accent-500: #007DC3;
 
 Màu chữ / nền :
---color-ink:
---color-ink-invert:
---color-muted:
---color-muted-invert:
---color-line:
---color-line-invert:
---color-surface:
---color-surface-alt:
---color-surface-dark:
---color-surface-dark-alt:
+--color-ink: #111928;
+--color-ink-invert: #FFFFFF;
+--color-muted: #6B7280;
+--color-muted-invert: #D1D5DB;
+--color-line: #E5E7EB;
+--color-line-invert: #334155;
+--color-surface: #FFFFFF;
+--color-surface-alt: #F8FAFC;
+--color-surface-dark: #0B1220;
+--color-surface-dark-alt: #111827;
 
 
 Font :
---font-display:
---font-body:
+--font-display: "Poppins", sans-serif;
+--font-body: "Inter", sans-serif;
 
 Bo góc :
---radius-card:
+--radius-card: 16px;
 
 
 Bảng quy đổi:

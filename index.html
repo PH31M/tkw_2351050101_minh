@@ -1,23 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phần Mềm Quản Lý Sinh Viên</title>
-    <meta name="description" content="....">
+    <title>EduTrack - Phần Mềm Quản Lý Sinh Viên</title>
+    <meta name="description"
+        content="EduTrack giúp giảng viên quản lý danh sách sinh viên, cập nhật điểm, tìm kiếm hồ sơ và xem điểm trung bình trong một giao diện rõ ràng.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="./dist/output.css">
 </head>
 
 <body>
- <h1	class="font-display	text-brand-600">Thử</h1>
+    <a href="#main" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+    <header>
+        <section id="navbar" class="nav-section" aria-labelledby="navbar-title">
+            <h2 id="navbar-title" class="sr-only">Thanh điều hướng</h2>
+            <nav class="nav-container" aria-label="Điều hướng chính">
+                <a href="#main" class="brand-link" aria-label="EduTrack về đầu trang">
+                    <span class="brand-mark" aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#tinh-nang">Tính năng</a></li>
+                    <li><a href="#so-lieu">Số liệu</a></li>
+                    <li><a href="#cam-nhan">Cảm nhận</a></li>
+                    <li><a href="#bang-gia">Bảng giá</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+
+                <ul class="nav-actions">
+                    <li><a href="#bang-gia">Đăng nhập</a></li>
+                    <li><a href="#cta" class="btn btn-primary">Dùng thử</a></li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+
+    <main id="main">
+        <section class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16" aria-labelledby="hero-title">
+            <div>
+                <p class="eyebrow">Quản lý sinh viên dành cho giảng viên</p>
+                <h1 id="hero-title" class="hero-title">Theo dõi lớp học, điểm số và hồ sơ sinh viên trong một nơi.</h1>
+                <p class="hero-text">
+                    EduTrack giúp giảng viên mở danh sách lớp trong vài giây, thêm hoặc sửa hồ sơ sinh viên, tìm nhanh
+                    theo mã số và xem điểm trung bình ngay trên từng dòng dữ liệu.
+                </p>
+                <ul class="hero-actions">
+                    <li><a href="#bang-gia" class="btn btn-primary">Xem gói dùng thử</a></li>
+                    <li><a href="#faq" class="btn btn-secondary">Bảng giá & FAQ</a></li>
+                </ul>
+            </div>
+
+            <figure class="hero-visual" aria-labelledby="hero-visual-title">
+                <figcaption id="hero-visual-title" class="sr-only">
+                    Minh họa bảng điều khiển quản lý sinh viên với điểm trung bình và trạng thái lớp học.
+                </figcaption>
+                <div class="dashboard-card">
+                    <div class="dashboard-header">
+                        <span>Danh sách CTK45</span>
+                        <strong>89 sinh viên</strong>
+                    </div>
+                    <ul class="student-list">
+                        <li>
+                            <span>Nguyễn Minh Anh</span>
+                            <strong>8.6</strong>
+                        </li>
+                        <li>
+                            <span>Trần Gia Huy</span>
+                            <strong>7.9</strong>
+                        </li>
+                        <li>
+                            <span>Lê Thanh Trúc</span>
+                            <strong>9.1</strong>
+                        </li>
+                    </ul>
+                    <div class="score-badge">
+                        <span>Điểm TB lớp</span>
+                        <strong>8.4</strong>
+                    </div>
+                </div>
+            </figure>
+        </section>
+
+        <section id="logo-khach-hang" class="section logo-section" aria-labelledby="logo-title">
+            <h2 id="logo-title" class="sr-only">Đơn vị sử dụng phù hợp</h2>
+            <ul class="logo-list">
+                <li>Khoa CNTT</li>
+                <li>Phòng Đào tạo</li>
+                <li>Cố vấn học tập</li>
+                <li>Trung tâm Khảo thí</li>
+                <li>Văn phòng Khoa</li>
+                <li>Bộ môn</li>
+            </ul>
+        </section>
+
+        <section id="tinh-nang" class="section" aria-labelledby="tinh-nang-title">
+            <p class="eyebrow">Tính năng</p>
+            <h2 id="tinh-nang-title" class="section-title">Những việc giảng viên làm mỗi tuần, đưa vào một màn hình.</h2>
+            <ul class="feature-grid">
+                <li>
+                    <h3>Quản lý danh sách lớp</h3>
+                    <p>Thêm sinh viên mới, sửa thông tin sai và xóa hồ sơ trùng mà không phải mở nhiều file Excel.</p>
+                </li>
+                <li>
+                    <h3>Tìm sinh viên theo mã số</h3>
+                    <p>Nhập mã sinh viên, họ tên hoặc lớp để tìm đúng hồ sơ trước khi nhập điểm hoặc cập nhật dữ liệu.</p>
+                </li>
+                <li>
+                    <h3>Xem điểm trung bình tức thì</h3>
+                    <p>Điểm trung bình hiển thị ngay trong danh sách để giảng viên phát hiện sinh viên cần hỗ trợ sớm.</p>
+                </li>
+                <li>
+                    <h3>Ghi nhận lịch sử chỉnh sửa</h3>
+                    <p>Mỗi lần sửa điểm hoặc thông tin cá nhân đều có thời gian cập nhật để tránh nhầm phiên bản.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="so-lieu" class="section stats-section" aria-labelledby="so-lieu-title">
+            <p class="eyebrow">Số liệu</p>
+            <h2 id="so-lieu-title" class="section-title">Thiết kế cho lớp học đông và lịch chấm điểm dày.</h2>
+            <ul class="stats-list">
+                <li>
+                    <strong>3 giây</strong>
+                    <span>Tìm một sinh viên theo mã số hoặc họ tên.</span>
+                </li>
+                <li>
+                    <strong>500+</strong>
+                    <span>Hồ sơ sinh viên có thể quản lý trong một khoa.</span>
+                </li>
+                <li>
+                    <strong>4 thao tác</strong>
+                    <span>Thêm, sửa, xóa và xem điểm trung bình.</span>
+                </li>
+                <li>
+                    <strong>0 file rời</strong>
+                    <span>Dữ liệu lớp học nằm trong một hệ thống thống nhất.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="cam-nhan" class="section" aria-labelledby="cam-nhan-title">
+            <p class="eyebrow">Cảm nhận</p>
+            <h2 id="cam-nhan-title" class="section-title">Phản hồi từ người trực tiếp quản lý lớp.</h2>
+            <ul class="testimonial-grid">
+                <li>
+                    <blockquote>
+                        <p>"Tôi cần biết nhanh sinh viên nào đang dưới 5.0 trước buổi cố vấn. Bảng điểm trung bình trên danh sách giúp tôi không phải lọc thủ công."</p>
+                    </blockquote>
+                    <p>ThS. Lan Anh, cố vấn học tập ngành CNTT</p>
+                </li>
+                <li>
+                    <blockquote>
+                        <p>"Khi sinh viên đổi lớp học phần, tôi sửa hồ sơ ngay tại danh sách. Không còn cảnh gửi lại ba phiên bản file cho trợ giảng."</p>
+                    </blockquote>
+                    <p>Thầy Quốc Bảo, giảng viên lập trình web</p>
+                </li>
+                <li>
+                    <blockquote>
+                        <p>"Phần tìm kiếm theo mã sinh viên là thứ tôi dùng nhiều nhất trong tuần nhập điểm giữa kỳ."</p>
+                    </blockquote>
+                    <p>Cô Mỹ Hạnh, thư ký khoa</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="bang-gia" class="section" aria-labelledby="bang-gia-title">
+            <p class="eyebrow">Bảng giá</p>
+            <h2 id="bang-gia-title" class="section-title">Ba gói phù hợp với quy mô lớp và khoa.</h2>
+            <ul class="pricing-grid">
+                <li>
+                    <article>
+                        <h3>Cơ bản</h3>
+                        <p>Dành cho một giảng viên quản lý tối đa 3 lớp học phần.</p>
+                        <strong>Miễn phí</strong>
+                        <a href="#cta" class="btn btn-secondary">Chọn gói Cơ bản</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="featured-plan">
+                        <h3>Khoa</h3>
+                        <p>Dành cho nhóm giảng viên cần dùng chung danh sách sinh viên và điểm trung bình.</p>
+                        <strong>199.000đ / tháng</strong>
+                        <a href="#cta" class="btn btn-primary">Chọn gói Khoa</a>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <h3>Trường</h3>
+                        <p>Dành cho nhiều khoa cần phân quyền giảng viên, trợ giảng và phòng đào tạo.</p>
+                        <strong>Liên hệ</strong>
+                        <a href="#cta" class="btn btn-secondary">Trao đổi nhu cầu</a>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section id="faq" class="section faq-section" aria-labelledby="faq-title">
+            <p class="eyebrow">Câu hỏi thường gặp</p>
+            <h2 id="faq-title" class="section-title">Sáu câu hỏi giảng viên thường hỏi trước khi dùng.</h2>
+            <ul class="faq-list">
+                <li>
+                    <h3>EduTrack có thay Excel hoàn toàn không?</h3>
+                    <p>Có thể thay cho việc quản lý danh sách và điểm trung bình hằng ngày. Nếu khoa vẫn cần nộp file, hệ thống có thể xuất dữ liệu để đối chiếu.</p>
+                </li>
+                <li>
+                    <h3>Tôi có thể tìm sinh viên bằng thông tin nào?</h3>
+                    <p>Giảng viên có thể tìm bằng mã sinh viên, họ tên hoặc lớp học phần để mở đúng hồ sơ trước khi sửa dữ liệu.</p>
+                </li>
+                <li>
+                    <h3>Điểm trung bình được tính ở đâu?</h3>
+                    <p>Điểm trung bình hiển thị ngay trong danh sách sinh viên, giúp giảng viên nhìn thấy kết quả mà không cần tạo công thức riêng.</p>
+                </li>
+                <li>
+                    <h3>Nếu nhập sai thông tin sinh viên thì xử lý thế nào?</h3>
+                    <p>Giảng viên mở hồ sơ, sửa trường bị sai và lưu lại. Hệ thống giữ thời điểm cập nhật để biết bản ghi đã được chỉnh lúc nào.</p>
+                </li>
+                <li>
+                    <h3>Gói miễn phí có đủ làm bài thực hành không?</h3>
+                    <p>Có. Gói Cơ bản đủ cho bài thực hành gồm danh sách sinh viên, thêm, sửa, xóa, tìm kiếm và xem điểm trung bình.</p>
+                </li>
+                <li>
+                    <h3>Cài đặt mất bao lâu?</h3>
+                    <p>Bản giao diện tĩnh mở được ngay trong trình duyệt. Khi nối backend, giảng viên có thể dùng thử sau khi tạo tài khoản và nhập danh sách lớp.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="cta" class="section cta-section" aria-labelledby="cta-title">
+            <h2 id="cta-title">Chuẩn bị danh sách lớp đầu tiên trong 10 phút.</h2>
+            <p>Nhập danh sách sinh viên, kiểm tra điểm trung bình và thử quy trình thêm, sửa, xóa trước khi áp dụng cho lớp thật.</p>
+            <a href="#bang-gia" class="btn btn-primary">Bắt đầu với gói Cơ bản</a>
+        </section>
+    </main>
+
+    <footer>
+        <section id="footer" class="footer-section" aria-labelledby="footer-title">
+            <h2 id="footer-title">EduTrack</h2>
+            <p>Phần mềm quản lý sinh viên dành cho giảng viên, tập trung vào danh sách lớp, tìm kiếm hồ sơ và điểm trung bình.</p>
+            <ul>
+                <li><a href="#tinh-nang">Tính năng</a></li>
+                <li><a href="#bang-gia">Bảng giá</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <p>© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
+        </section>
+    </footer>
 </body>
 
 </html>
