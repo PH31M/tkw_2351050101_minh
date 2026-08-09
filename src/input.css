@@ -105,7 +105,19 @@
   }
 
   .eyebrow {
-    @apply mb-4 text-sm font-bold uppercase tracking-wide text-accent-500;
+    @apply text-sm font-bold uppercase tracking-wide text-accent-500;
+  }
+
+  .section-heading {
+    @apply flex flex-col gap-4;
+  }
+
+  .section-stack {
+    @apply flex flex-col gap-10;
+  }
+
+  .hero-content {
+    @apply flex flex-col gap-6;
   }
 
   .hero-title {
@@ -113,19 +125,19 @@
   }
 
   .hero-text {
-    @apply mt-6 max-w-2xl text-lg leading-8 text-muted;
+    @apply max-w-2xl text-lg leading-8 text-muted;
   }
 
   .hero-actions {
-    @apply mt-8 flex flex-wrap gap-4;
+    @apply flex flex-wrap gap-4;
   }
 
   .hero-visual {
-    @apply relative rounded-card bg-brand-50 p-6;
+    @apply relative flex justify-center rounded-card bg-brand-50 p-6;
   }
 
   .dashboard-card {
-    @apply relative mx-auto max-w-md rounded-card border border-line bg-surface p-6 shadow-xl;
+    @apply relative flex w-full max-w-md flex-col gap-5 rounded-card border border-line bg-surface p-6 shadow-xl;
   }
 
   .dashboard-header {
@@ -137,7 +149,7 @@
   }
 
   .student-list {
-    @apply mt-5 space-y-3;
+    @apply flex flex-col gap-3;
   }
 
   .student-list li {
@@ -149,7 +161,7 @@
   }
 
   .score-badge {
-    @apply mt-6 rounded-card bg-brand-600 p-5 text-white;
+    @apply rounded-card bg-brand-600 p-5 text-white;
   }
 
   .score-badge span {
@@ -161,32 +173,54 @@
   }
 
   .logo-section {
-    @apply py-10 lg:py-12;
+    @apply py-20 lg:py-28;
   }
 
   .logo-list {
-    @apply grid gap-6 text-center text-xl font-bold text-muted sm:grid-cols-2 lg:grid-cols-6;
+    @apply flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-center text-xl font-bold text-muted;
   }
 
   .section-title {
     @apply max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 lg:text-4xl;
   }
 
-  .feature-grid,
-  .testimonial-grid,
+  .testimonial-grid {
+    @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3;
+  }
+
   .pricing-grid {
-    @apply mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3;
+    @apply grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3;
   }
 
   .feature-grid {
-    @apply lg:grid-cols-4;
+    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .workflow-grid {
+    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .workflow-grid li {
+    @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-sm;
+  }
+
+  .workflow-step {
+    @apply font-display text-3xl font-extrabold text-brand-600;
+  }
+
+  .workflow-grid h3 {
+    @apply text-lg font-bold text-brand-900;
+  }
+
+  .workflow-grid p {
+    @apply leading-7 text-muted;
   }
 
   .feature-grid li,
   .testimonial-grid li,
   .pricing-grid article,
   .faq-list li {
-    @apply rounded-card border border-line bg-surface p-6 shadow-sm;
+    @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-sm;
   }
 
   .feature-grid h3,
@@ -200,7 +234,7 @@
   .testimonial-grid p,
   .pricing-grid p,
   .faq-list p {
-    @apply mt-3 leading-7 text-muted;
+    @apply leading-7 text-muted;
   }
 
   .stats-section {
@@ -208,78 +242,121 @@
   }
 
   .stats-list {
-    @apply mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4;
+    @apply grid gap-5 rounded-card bg-surface lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line;
   }
 
-  .stats-list li {
-    @apply rounded-card bg-surface p-6;
+  .stats-list div {
+    @apply flex flex-col gap-2 rounded-card bg-surface p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8;
   }
 
-  .stats-list strong {
-    @apply block text-4xl font-extrabold text-brand-600;
+  .stats-list dt {
+    @apply order-2 text-sm text-muted;
   }
 
-  .stats-list span {
-    @apply mt-3 block leading-7 text-muted;
+  .stats-list dd {
+    @apply font-display text-4xl font-extrabold text-brand-600;
   }
 
-  .testimonial-grid blockquote p {
-    @apply mt-0 text-ink;
+  .testimonial-grid figure {
+    @apply flex h-full flex-col gap-3;
   }
 
+  .testimonial-grid blockquote {
+    @apply leading-7 text-ink;
+  }
+
+  .testimonial-grid figcaption {
+    @apply flex flex-col gap-1;
+  }
+
+  .testimonial-grid figcaption span {
+    @apply font-semibold text-brand-900;
+  }
+
+  .testimonial-grid cite {
+    @apply text-sm not-italic text-muted;
+  }
+
+  .pricing-grid > li,
   .pricing-grid article {
-    @apply flex h-full flex-col;
+    @apply h-full;
   }
 
   .pricing-grid strong {
-    @apply mt-6 block text-2xl font-extrabold text-brand-900;
+    @apply block text-2xl font-extrabold text-brand-900;
+  }
+
+  .plan-features {
+    @apply flex flex-col gap-2 text-sm leading-6 text-muted;
   }
 
   .pricing-grid .btn {
-    @apply mt-6;
+    @apply mt-auto w-fit;
   }
 
   .featured-plan {
-    @apply border-brand-600 bg-brand-50;
+    @apply relative border-brand-600 bg-brand-50 ring-2 ring-brand-600;
+  }
+
+  .plan-badge {
+    @apply absolute -top-3 left-6 rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-white;
   }
 
   .faq-section {
     @apply bg-surface-alt;
   }
 
+  .faq-layout {
+    @apply grid gap-12 lg:grid-cols-[1fr_1.4fr];
+  }
+
   .faq-list {
-    @apply mt-10 grid gap-5 lg:grid-cols-2;
+    @apply grid gap-5;
   }
 
   .cta-section {
-    @apply text-center;
+    @apply flex flex-col items-center gap-5 text-center;
   }
 
   .cta-section h2 {
-    @apply mx-auto max-w-3xl font-display text-3xl font-extrabold text-brand-900 lg:text-5xl;
+    @apply max-w-3xl font-display text-3xl font-extrabold text-brand-900 lg:text-5xl;
   }
 
   .cta-section p {
-    @apply mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted;
-  }
-
-  .cta-section .btn {
-    @apply mt-8;
+    @apply max-w-2xl text-lg leading-8 text-muted;
   }
 
   .footer-section {
-    @apply mx-auto w-full max-w-6xl px-5 py-10 text-sm text-muted;
+    @apply mx-auto grid w-full max-w-6xl gap-10 px-5 py-20 text-sm text-muted lg:grid-cols-4 lg:py-28;
   }
 
-  .footer-section h2 {
-    @apply text-xl font-extrabold text-brand-900;
+  .footer-brand,
+  .footer-nav,
+  .footer-address {
+    @apply flex flex-col gap-3;
+  }
+
+  .footer-section h3 {
+    @apply text-sm font-bold text-brand-900;
   }
 
   .footer-section p {
-    @apply mt-3 max-w-2xl leading-7;
+    @apply max-w-2xl leading-7;
   }
 
-  .footer-section ul {
-    @apply mt-6 flex flex-wrap gap-5 font-semibold text-ink;
+  .footer-nav ul {
+    @apply flex flex-col gap-2;
+  }
+
+  .footer-nav a {
+    @apply hover:text-brand-600;
+  }
+
+  .footer-address address {
+    @apply not-italic leading-7;
+  }
+
+  .footer-copyright {
+    @apply lg:col-span-4;
   }
 }
