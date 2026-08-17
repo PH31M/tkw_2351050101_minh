@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng giá - EduTrack</title>
+    <meta name="description"
+        content="Bảng giá đầy đủ, bảng so sánh tính năng theo từng gói và các câu hỏi thường gặp về thanh toán của EduTrack.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body>
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">Bỏ
+        qua đến nội dung chính</a>
+
+    <header>
+        <section id="navbar" class="border-b border-line dark:border-line-invert bg-surface dark:bg-surface-dark-alt" aria-labelledby="navbar-title">
+            <h2 id="navbar-title" class="sr-only">Thanh điều hướng</h2>
+            <nav class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-5"
+                aria-label="Điều hướng chính">
+                <a href="index.html" class="inline-flex items-center gap-3 text-xl font-extrabold text-ink dark:text-ink-invert"
+                    aria-label="EduTrack về trang chủ">
+                    <span
+                        class="inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white"
+                        aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+
+                <ul class="hidden items-center gap-8 text-sm font-semibold text-ink dark:text-ink-invert lg:flex">
+                    <li><a href="index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-accent-300">Tính năng</a></li>
+                    <li><a href="index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-accent-300">Cách hoạt động</a></li>
+                    <li><a href="index.html#so-lieu" class="hover:text-brand-600 dark:hover:text-accent-300">Số liệu</a></li>
+                    <li><a href="index.html#cam-nhan" class="hover:text-brand-600 dark:hover:text-accent-300">Cảm nhận</a></li>
+                    <li><a href="pricing.html" class="text-brand-600 dark:text-accent-400" aria-current="page">Bảng giá</a></li>
+                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Liên hệ</a></li>
+                </ul>
+
+                <ul class="flex items-center gap-4 text-sm font-semibold">
+                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
+                    <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+
+    <main id="main">
+        <section class="section flex flex-col items-center gap-5 text-center" aria-labelledby="pricing-hero-title">
+            <p class="eyebrow">Bảng giá</p>
+            <h1 id="pricing-hero-title"
+                class="max-w-3xl font-display text-4xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-5xl">
+                Ba gói phù hợp với quy mô lớp và khoa.</h1>
+            <p class="max-w-2xl text-lg leading-8 text-muted dark:text-muted-invert">Bắt đầu miễn phí với một lớp học phần, nâng cấp khi cả
+                khoa cần dùng chung danh sách và điểm trung bình.</p>
+        </section>
+
+        <section id="bang-gia" class="section flex flex-col gap-10" aria-labelledby="bang-gia-title">
+            <h2 id="bang-gia-title" class="sr-only">Các gói giá</h2>
+            <ul class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <li>
+                    <article class="card h-full">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cơ bản</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Dành cho một giảng viên quản lý tối đa 3 lớp học phần.</p>
+                        <strong class="block text-2xl font-extrabold text-brand-900 dark:text-ink-invert">Miễn phí</strong>
+                        <ul class="flex flex-col gap-2 text-sm leading-6 text-muted dark:text-muted-invert" aria-label="Quyền lợi gói Cơ bản">
+                            <li>Tối đa 3 lớp học phần</li>
+                            <li>Tìm kiếm theo mã sinh viên</li>
+                            <li>Xem điểm trung bình tức thì</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-ghost mt-auto w-fit">Chọn gói Cơ bản</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="card relative h-full border-brand-600 dark:border-accent-400 bg-brand-50 dark:bg-surface-dark-alt ring-2 ring-brand-600 dark:ring-accent-400">
+                        <span class="badge absolute -top-3 left-6 bg-brand-600 text-white">Được chọn nhiều nhất</span>
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Khoa</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Dành cho nhóm giảng viên cần dùng chung danh sách sinh viên
+                            và điểm trung bình.</p>
+                        <strong class="block text-2xl font-extrabold text-brand-900 dark:text-ink-invert">199.000đ / tháng</strong>
+                        <ul class="flex flex-col gap-2 text-sm leading-6 text-muted dark:text-muted-invert" aria-label="Quyền lợi gói Khoa">
+                            <li>Danh sách dùng chung cho giảng viên</li>
+                            <li>Ghi nhận lịch sử chỉnh sửa</li>
+                            <li>Quản lý không giới hạn lớp học phần</li>
+                            <li>Hỗ trợ ưu tiên trong giờ hành chính</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary mt-auto w-fit">Chọn gói Khoa</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="card h-full">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Trường</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Dành cho nhiều khoa cần phân quyền giảng viên, trợ giảng và
+                            phòng đào tạo.</p>
+                        <strong class="block text-2xl font-extrabold text-brand-900 dark:text-ink-invert">Liên hệ</strong>
+                        <ul class="flex flex-col gap-2 text-sm leading-6 text-muted dark:text-muted-invert" aria-label="Quyền lợi gói Trường">
+                            <li>Phân quyền theo khoa và vai trò</li>
+                            <li>Quản lý dữ liệu nhiều đơn vị</li>
+                            <li>Xuất báo cáo phục vụ đối soát</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-ghost mt-auto w-fit">Trao đổi nhu cầu</a>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section id="so-sanh" class="section flex flex-col gap-10 bg-surface-alt dark:bg-surface-dark-alt" aria-labelledby="so-sanh-title">
+            <div class="flex flex-col gap-4">
+                <p class="eyebrow">So sánh chi tiết</p>
+                <h2 id="so-sanh-title"
+                    class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
+                    Từng tính năng nằm ở gói nào.</h2>
+                <p class="max-w-2xl leading-7 text-muted dark:text-muted-invert">Cuộn ngang trên màn hình nhỏ để xem đủ ba cột.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-card border border-line dark:border-line-invert bg-surface dark:bg-surface-dark-alt">
+                <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                    <caption class="sr-only">Bảng so sánh tính năng giữa gói Cơ bản, Khoa và Trường</caption>
+                    <thead>
+                        <tr class="border-b border-line dark:border-line-invert">
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Tính năng</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-brand-900 dark:text-ink-invert">Cơ bản</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-brand-900 dark:text-ink-invert">
+                                <span class="badge bg-accent-300 text-brand-900">Phổ biến</span>
+                                <span class="mt-1 block">Khoa</span>
+                            </th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-brand-900 dark:text-ink-invert">Trường</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-line dark:divide-line-invert text-muted dark:text-muted-invert">
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Số lớp học phần</th>
+                            <td class="px-6 py-4">Tối đa 3</td>
+                            <td class="px-6 py-4">Không giới hạn</td>
+                            <td class="px-6 py-4">Không giới hạn</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Tìm kiếm theo mã sinh viên</th>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Xem điểm trung bình tức thì</th>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Danh sách dùng chung cho giảng
+                                viên</th>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Ghi nhận lịch sử chỉnh sửa</th>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Có</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Phân quyền theo khoa và vai trò
+                            </th>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Xuất báo cáo phục vụ đối soát</th>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Không</td>
+                            <td class="px-6 py-4">Có</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 font-medium text-ink dark:text-ink-invert">Hỗ trợ</th>
+                            <td class="px-6 py-4">Email</td>
+                            <td class="px-6 py-4">Ưu tiên trong giờ hành chính</td>
+                            <td class="px-6 py-4">Đầu mối riêng theo trường</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="faq-thanh-toan" class="section" aria-labelledby="faq-thanh-toan-title">
+            <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+                <div class="flex flex-col gap-4">
+                    <p class="eyebrow">Câu hỏi về thanh toán</p>
+                    <h2 id="faq-thanh-toan-title"
+                        class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
+                        Trước khi chọn gói, giảng viên thường hỏi.</h2>
+                </div>
+                <ul class="grid gap-5">
+                    <li class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Thanh toán bằng hình thức nào?</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Gói Khoa thanh toán hằng tháng qua chuyển khoản hoặc thẻ.
+                            Gói Trường thanh toán theo hợp đồng làm việc trực tiếp với phòng đào tạo.</p>
+                    </li>
+                    <li class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Có xuất hóa đơn cho khoa hoặc trường không?
+                        </h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Có. Gói Khoa và Trường đều xuất hóa đơn giá trị gia tăng theo
+                            thông tin đơn vị sử dụng.</p>
+                    </li>
+                    <li class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Đổi gói giữa chừng có mất phí không?</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Nâng gói bất kỳ lúc nào và chỉ trả phần chênh lệch cho thời
+                            gian còn lại của tháng. Hạ gói áp dụng từ chu kỳ thanh toán tiếp theo.</p>
+                    </li>
+                    <li class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Hủy gói có được hoàn tiền không?</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Có thể hủy bất kỳ lúc nào. Phần thời gian chưa sử dụng trong
+                            tháng hiện tại được hoàn lại theo tỷ lệ ngày còn lại.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="cta" class="section flex flex-col items-center gap-5 text-center" aria-labelledby="cta-title">
+            <h2 id="cta-title" class="max-w-3xl font-display text-3xl font-extrabold text-brand-900 dark:text-ink-invert lg:text-5xl">
+                Vẫn chưa chắc nên chọn gói nào?</h2>
+            <p class="max-w-2xl text-lg leading-8 text-muted dark:text-muted-invert">Gửi vài dòng về quy mô lớp và khoa, đội ngũ EduTrack sẽ
+                gợi ý gói phù hợp trong ngày làm việc.</p>
+            <a href="contact.html" class="btn btn-primary">Liên hệ tư vấn gói phù hợp</a>
+        </section>
+    </main>
+
+    <footer>
+        <section id="footer"
+            class="mx-auto grid w-full max-w-6xl gap-10 px-5 py-20 text-sm text-muted dark:text-muted-invert lg:grid-cols-4 lg:py-28"
+            aria-labelledby="footer-title">
+            <h2 id="footer-title" class="sr-only">Thông tin EduTrack</h2>
+
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="inline-flex items-center gap-3 text-xl font-extrabold text-ink dark:text-ink-invert"
+                    aria-label="EduTrack về trang chủ">
+                    <span
+                        class="inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white"
+                        aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+                <p class="max-w-2xl leading-7">Phần mềm quản lý sinh viên dành cho giảng viên, tập trung vào danh
+                    sách lớp, tìm kiếm hồ sơ và điểm trung bình.</p>
+            </div>
+
+            <nav class="flex flex-col gap-3" aria-labelledby="footer-product-title">
+                <h3 id="footer-product-title" class="text-sm font-bold text-brand-900 dark:text-ink-invert">Sản phẩm</h3>
+                <ul class="flex flex-col gap-2">
+                    <li><a href="index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-accent-300">Tính năng</a></li>
+                    <li><a href="index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-accent-300">Cách hoạt động</a></li>
+                    <li><a href="index.html#so-lieu" class="hover:text-brand-600 dark:hover:text-accent-300">Số liệu</a></li>
+                    <li><a href="pricing.html" class="hover:text-brand-600 dark:hover:text-accent-300">Bảng giá</a></li>
+                </ul>
+            </nav>
+
+            <nav class="flex flex-col gap-3" aria-labelledby="footer-support-title">
+                <h3 id="footer-support-title" class="text-sm font-bold text-brand-900 dark:text-ink-invert">Hỗ trợ</h3>
+                <ul class="flex flex-col gap-2">
+                    <li><a href="index.html#faq" class="hover:text-brand-600 dark:hover:text-accent-300">Câu hỏi thường gặp</a></li>
+                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Liên hệ</a></li>
+                    <li><a href="mailto:hotro@edutrack.vn" class="hover:text-brand-600 dark:hover:text-accent-300">Gửi email hỗ trợ</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex flex-col gap-3">
+                <h3 class="text-sm font-bold text-brand-900 dark:text-ink-invert">Liên hệ</h3>
+                <address class="not-italic leading-7">
+                    Khoa CNTT, Trường Đại học Thủy lợi<br>
+                    175 Tây Sơn, Đống Đa, Hà Nội
+                </address>
+            </div>
+
+            <p class="lg:col-span-4">© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
+        </section>
+    </footer>
+</body>
+
+</html>

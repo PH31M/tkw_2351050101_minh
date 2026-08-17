@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - EduTrack</title>
+    <meta name="description"
+        content="Gửi yêu cầu tư vấn EduTrack, xem thông tin liên hệ trực tiếp và quy trình xử lý sau khi gửi form.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body>
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">Bỏ
+        qua đến nội dung chính</a>
+
+    <header>
+        <section id="navbar" class="border-b border-line dark:border-line-invert bg-surface dark:bg-surface-dark-alt" aria-labelledby="navbar-title">
+            <h2 id="navbar-title" class="sr-only">Thanh điều hướng</h2>
+            <nav class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-5"
+                aria-label="Điều hướng chính">
+                <a href="index.html" class="inline-flex items-center gap-3 text-xl font-extrabold text-ink dark:text-ink-invert"
+                    aria-label="EduTrack về trang chủ">
+                    <span
+                        class="inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white"
+                        aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+
+                <ul class="hidden items-center gap-8 text-sm font-semibold text-ink dark:text-ink-invert lg:flex">
+                    <li><a href="index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-accent-300">Tính năng</a></li>
+                    <li><a href="index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-accent-300">Cách hoạt động</a></li>
+                    <li><a href="index.html#so-lieu" class="hover:text-brand-600 dark:hover:text-accent-300">Số liệu</a></li>
+                    <li><a href="index.html#cam-nhan" class="hover:text-brand-600 dark:hover:text-accent-300">Cảm nhận</a></li>
+                    <li><a href="pricing.html" class="hover:text-brand-600 dark:hover:text-accent-300">Bảng giá</a></li>
+                    <li><a href="contact.html" class="text-brand-600 dark:text-accent-400" aria-current="page">Liên hệ</a></li>
+                </ul>
+
+                <ul class="flex items-center gap-4 text-sm font-semibold">
+                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
+                    <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+
+    <main id="main">
+        <section class="section flex flex-col items-center gap-5 text-center" aria-labelledby="contact-hero-title">
+            <p class="eyebrow">Liên hệ</p>
+            <h1 id="contact-hero-title"
+                class="max-w-3xl font-display text-4xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-5xl">
+                Kể cho chúng tôi về lớp học và khoa của bạn.</h1>
+            <p class="max-w-2xl text-lg leading-8 text-muted dark:text-muted-invert">Điền form bên dưới để nhận tư vấn gói phù hợp, hoặc
+                liên hệ trực tiếp theo thông tin ở cột bên phải.</p>
+        </section>
+
+        <section id="lien-he" class="section" aria-labelledby="lien-he-title">
+            <h2 id="lien-he-title" class="sr-only">Form liên hệ và thông tin liên hệ</h2>
+            <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+                <form class="card gap-5" novalidate>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="ho-ten" class="field-label">Họ và tên</label>
+                            <input type="text" id="ho-ten" name="ho-ten" autocomplete="name" required
+                                placeholder="Nguyễn Văn A" class="field-input mt-2">
+                        </div>
+                        <div>
+                            <label for="email" class="field-label">Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required
+                                placeholder="ban@truong.edu.vn" class="field-input mt-2">
+                        </div>
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="khoa-truong" class="field-label">Khoa / Trường</label>
+                            <input type="text" id="khoa-truong" name="khoa-truong" autocomplete="organization"
+                                placeholder="Khoa CNTT - Trường Đại học Thủy lợi" class="field-input mt-2">
+                        </div>
+                        <div>
+                            <label for="quy-mo" class="field-label">Quy mô lớp</label>
+                            <input type="text" id="quy-mo" name="quy-mo" placeholder="Ví dụ: 3 lớp học phần"
+                                class="field-input mt-2">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="noi-dung" class="field-label">Nội dung cần tư vấn</label>
+                        <textarea id="noi-dung" name="noi-dung" rows="5" required
+                            placeholder="Mô tả ngắn gọn nhu cầu quản lý danh sách sinh viên của bạn..."
+                            class="field-input mt-2 resize-y"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-2 w-fit">Gửi yêu cầu tư vấn</button>
+                </form>
+
+                <div class="flex flex-col gap-6">
+                    <div class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Địa chỉ</h3>
+                        <address class="not-italic leading-7 text-muted dark:text-muted-invert">
+                            Khoa CNTT, Trường Đại học Thủy lợi<br>
+                            175 Tây Sơn, Đống Đa, Hà Nội
+                        </address>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Email &amp; điện thoại</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">
+                            <a href="mailto:hotro@edutrack.vn" class="text-brand-700 dark:text-accent-300 hover:text-brand-600 dark:hover:text-accent-300">hotro@edutrack.vn</a><br>
+                            <a href="tel:+842438631504" class="text-brand-700 dark:text-accent-300 hover:text-brand-600 dark:hover:text-accent-300">(024) 3863 1504</a>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Giờ hỗ trợ</h3>
+                        <p class="leading-7 text-muted dark:text-muted-invert">Thứ 2 - Thứ 6, 8:00 - 17:00. Ngoài giờ này, gửi form và đội
+                            ngũ EduTrack sẽ phản hồi vào ngày làm việc tiếp theo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sau-khi-gui" class="section flex flex-col gap-10 bg-surface-alt dark:bg-surface-dark-alt" aria-labelledby="sau-khi-gui-title">
+            <div class="flex flex-col gap-4">
+                <p class="eyebrow">Sau khi gửi thì sao?</p>
+                <h2 id="sau-khi-gui-title"
+                    class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
+                    Ba bước từ lúc gửi form đến khi có tài khoản dùng thử.</h2>
+            </div>
+            <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <li class="card">
+                    <span class="badge w-fit bg-accent-300 text-brand-900">Trong 24 giờ</span>
+                    <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Xác nhận yêu cầu</h3>
+                    <p class="leading-7 text-muted dark:text-muted-invert">Đội ngũ EduTrack đọc nội dung bạn gửi và trả lời qua email để xác
+                        nhận đã nhận được yêu cầu.</p>
+                </li>
+                <li class="card">
+                    <span class="badge w-fit bg-accent-300 text-brand-900">1 - 2 ngày làm việc</span>
+                    <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Trao đổi nhu cầu</h3>
+                    <p class="leading-7 text-muted dark:text-muted-invert">Gọi hoặc nhắn tin ngắn để hiểu quy mô lớp, số giảng viên dùng
+                        chung và gói phù hợp nhất.</p>
+                </li>
+                <li class="card">
+                    <span class="badge w-fit bg-accent-300 text-brand-900">Sau khi thống nhất gói</span>
+                    <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cấp tài khoản dùng thử</h3>
+                    <p class="leading-7 text-muted dark:text-muted-invert">Bạn nhận thông tin đăng nhập và bắt đầu nhập danh sách lớp học
+                        phần đầu tiên.</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <section id="footer"
+            class="mx-auto grid w-full max-w-6xl gap-10 px-5 py-20 text-sm text-muted dark:text-muted-invert lg:grid-cols-4 lg:py-28"
+            aria-labelledby="footer-title">
+            <h2 id="footer-title" class="sr-only">Thông tin EduTrack</h2>
+
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="inline-flex items-center gap-3 text-xl font-extrabold text-ink dark:text-ink-invert"
+                    aria-label="EduTrack về trang chủ">
+                    <span
+                        class="inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white"
+                        aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+                <p class="max-w-2xl leading-7">Phần mềm quản lý sinh viên dành cho giảng viên, tập trung vào danh
+                    sách lớp, tìm kiếm hồ sơ và điểm trung bình.</p>
+            </div>
+
+            <nav class="flex flex-col gap-3" aria-labelledby="footer-product-title">
+                <h3 id="footer-product-title" class="text-sm font-bold text-brand-900 dark:text-ink-invert">Sản phẩm</h3>
+                <ul class="flex flex-col gap-2">
+                    <li><a href="index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-accent-300">Tính năng</a></li>
+                    <li><a href="index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-accent-300">Cách hoạt động</a></li>
+                    <li><a href="index.html#so-lieu" class="hover:text-brand-600 dark:hover:text-accent-300">Số liệu</a></li>
+                    <li><a href="pricing.html" class="hover:text-brand-600 dark:hover:text-accent-300">Bảng giá</a></li>
+                </ul>
+            </nav>
+
+            <nav class="flex flex-col gap-3" aria-labelledby="footer-support-title">
+                <h3 id="footer-support-title" class="text-sm font-bold text-brand-900 dark:text-ink-invert">Hỗ trợ</h3>
+                <ul class="flex flex-col gap-2">
+                    <li><a href="index.html#faq" class="hover:text-brand-600 dark:hover:text-accent-300">Câu hỏi thường gặp</a></li>
+                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Liên hệ</a></li>
+                    <li><a href="mailto:hotro@edutrack.vn" class="hover:text-brand-600 dark:hover:text-accent-300">Gửi email hỗ trợ</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex flex-col gap-3">
+                <h3 class="text-sm font-bold text-brand-900 dark:text-ink-invert">Liên hệ</h3>
+                <address class="not-italic leading-7">
+                    Khoa CNTT, Trường Đại học Thủy lợi<br>
+                    175 Tây Sơn, Đống Đa, Hà Nội
+                </address>
+            </div>
+
+            <p class="lg:col-span-4">© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
+        </section>
+    </footer>
+</body>
+
+</html>
