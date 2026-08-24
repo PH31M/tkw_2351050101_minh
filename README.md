@@ -208,3 +208,5 @@ Nếu có thêm thời gian, hoặc học đến các môn về component/framew
 - Chuyển sang một framework component (React, Vue, Svelte...) nơi `<Header />` và `<Footer />` chỉ định nghĩa một lần và tái sử dụng ở mọi trang.
 
 Đây chính là cầu nối sang các môn học về component và framework sau này: chúng giải quyết đúng vấn đề mà bài thực hành HTML tĩnh này đang gặp phải.
+
+

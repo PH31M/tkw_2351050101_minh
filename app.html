@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sinh viên - EduTrack</title>
+    <meta name="description"
+        content="Quản lý danh sách sinh viên, tìm kiếm hồ sơ và theo dõi điểm trung bình.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body>
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">
+        Bỏ qua đến nội dung chính
+    </a>
+
+    <header>
+        <section class="border-b border-line bg-surface dark:border-line-invert dark:bg-surface-dark-alt">
+            <nav class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-5"
+                aria-label="Điều hướng chính">
+                <a href="index.html"
+                    class="inline-flex items-center gap-3 text-xl font-extrabold text-ink dark:text-ink-invert"
+                    aria-label="EduTrack về trang chủ">
+                    <span
+                        class="inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white"
+                        aria-hidden="true">E</span>
+                    <span>EduTrack</span>
+                </a>
+
+                <ul class="flex items-center gap-4 text-sm font-semibold">
+                    <li>
+                        <a href="index.html"
+                            class="text-ink hover:text-brand-600 dark:text-ink-invert dark:hover:text-accent-300">
+                            Trang chủ
+                        </a>
+                    </li>
+                    <li>
+                        <a href="app.html" class="text-brand-600 dark:text-accent-400" aria-current="page">
+                            Quản lý sinh viên
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="btn btn-primary">Liên hệ</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+
+    <main id="main">
+        <section class="section flex flex-col gap-8" aria-labelledby="page-title">
+            <div class="flex flex-col gap-4">
+                <p class="eyebrow">Quản lý dữ liệu</p>
+                <h1 id="page-title"
+                    class="font-display text-4xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-5xl">
+                    Danh sách sinh viên
+                </h1>
+                <p class="max-w-2xl leading-7 text-muted dark:text-muted-invert">
+                    Tìm kiếm, lọc và sắp xếp thông tin sinh viên trong từng lớp học.
+                </p>
+            </div>
+
+            <div class="card gap-4">
+                <div class="grid gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
+                    <div class="flex flex-col gap-2">
+                        <label for="record-search" class="field-label">Tìm kiếm sinh viên</label>
+                        <input type="search" id="record-search" class="field-input"
+                            placeholder="Mã sinh viên, họ tên, lớp hoặc email..." autocomplete="off">
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="class-filter" class="field-label">Lọc theo lớp</label>
+                        <select id="class-filter" class="field-input">
+                            <option value="all">Tất cả lớp</option>
+                            <option value="65HTTT1">65HTTT1</option>
+                            <option value="65HTTT2">65HTTT2</option>
+                            <option value="65HTTT3">65HTTT3</option>
+                            <option value="65HTTT4">65HTTT4</option>
+                            <option value="65HTTT5">65HTTT5</option>
+                            <option value="65HTTT6">65HTTT6</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="status-filter" class="field-label">Lọc trạng thái</label>
+                        <select id="status-filter" class="field-input">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="good">Tốt</option>
+                            <option value="pass">Đạt</option>
+                            <option value="support">Cần hỗ trợ</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="record-sort" class="field-label">Sắp xếp</label>
+                        <select id="record-sort" class="field-input">
+                            <option value="score-desc">Điểm cao đến thấp</option>
+                            <option value="score-asc">Điểm thấp đến cao</option>
+                            <option value="name-asc">Tên A đến Z</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="reset-search" class="btn btn-ghost">
+                        Đặt lại
+                    </button>
+                </div>
+
+                <p id="record-count" class="text-sm text-muted dark:text-muted-invert">
+                    Đang tải dữ liệu...
+                </p>
+            </div>
+
+            <div id="state-loading"
+                class="rounded-card border border-line bg-surface-alt p-10 text-center dark:border-line-invert dark:bg-surface-dark-alt">
+                <p class="font-display text-xl font-bold text-brand-900 dark:text-ink-invert">
+                    Đang tải dữ liệu...
+                </p>
+                <p class="mt-2 text-muted dark:text-muted-invert">
+                    Vui lòng chờ trong giây lát.
+                </p>
+            </div>
+
+            <div id="state-data" class="overflow-x-auto rounded-card border border-line bg-surface dark:border-line-invert dark:bg-surface-dark-alt" hidden>
+                <table id="record-table" class="w-full min-w-[1040px] border-collapse text-left text-sm">
+                    <caption class="sr-only">
+                        Danh sách sinh viên, có thể lọc và sắp xếp bằng các trường phía trên
+                    </caption>
+                    <thead class="bg-surface-alt dark:bg-surface-dark">
+                        <tr class="border-b border-line dark:border-line-invert">
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Mã sinh viên</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Họ và tên</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Lớp</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Email</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Điểm trung bình</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Trạng thái</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-ink dark:text-ink-invert">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="record-body" class="divide-y divide-line dark:divide-line-invert"></tbody>
+                </table>
+            </div>
+
+            <div id="state-empty"
+                class="rounded-card border border-line bg-surface-alt p-10 text-center dark:border-line-invert dark:bg-surface-dark-alt"
+                hidden>
+                <p class="font-display text-xl font-bold text-brand-900 dark:text-ink-invert">
+                    Không tìm thấy sinh viên
+                </p>
+                <p class="mt-2 text-muted dark:text-muted-invert">
+                    Hãy thử thay đổi từ khóa hoặc bộ lọc.
+                </p>
+            </div>
+
+            <div id="state-error"
+                class="rounded-card border border-red-200 bg-red-50 p-10 text-center text-red-800"
+                hidden>
+                <p class="font-display text-xl font-bold">Không thể tải dữ liệu</p>
+                <p id="error-message" class="mt-2"></p>
+            </div>
+
+            <template id="row-template">
+                <tr class="hover:bg-brand-50 dark:hover:bg-surface-dark">
+                    <td data-cell="id" class="whitespace-nowrap px-6 py-4 font-medium text-brand-700 dark:text-accent-300"></td>
+                    <td data-cell="fullName" class="whitespace-nowrap px-6 py-4 text-ink dark:text-ink-invert"></td>
+                    <td data-cell="className" class="whitespace-nowrap px-6 py-4 text-muted dark:text-muted-invert"></td>
+                    <td data-cell="email" class="whitespace-nowrap px-6 py-4 text-muted dark:text-muted-invert"></td>
+                    <td data-cell="averageScore" class="whitespace-nowrap px-6 py-4 font-bold text-brand-700 dark:text-accent-300"></td>
+                    <td class="whitespace-nowrap px-6 py-4">
+                        <span data-cell="status"></span>
+                    </td>
+                    <td class="whitespace-nowrap px-6 py-4">
+                        <button
+                            type="button"
+                            data-action="delete"
+                            class="btn border border-line px-3 py-1.5 text-xs text-red-700 hover:border-red-300 hover:bg-red-50">
+                            Xóa
+                        </button>
+                    </td>
+                </tr>
+            </template>
+        </section>
+    </main>
+
+    <footer>
+        <section class="mx-auto w-full max-w-6xl px-5 py-12 text-sm text-muted dark:text-muted-invert">
+            <p>© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
+        </section>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
