@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "studentCode": "2351050001",
+    "fullName": "Nguyễn Minh Anh",
+    "className": "65HTTT1",
+    "email": "nguyenminhanh01@example.edu.vn",
+    "averageScore": 8.6
+  },
+  {
+    "id": 2,
+    "studentCode": "2351050002",
+    "fullName": "Trần Gia Huy",
+    "className": "65HTTT1",
+    "email": "trangiahuy02@example.edu.vn",
+    "averageScore": 7.9
+  },
+  {
+    "id": 3,
+    "studentCode": "2351050003",
+    "fullName": "Lê Thanh Trúc",
+    "className": "65HTTT1",
+    "email": "lethanhtruc03@example.edu.vn",
+    "averageScore": 9.1
+  },
+  {
+    "id": 4,
+    "studentCode": "2351050004",
+    "fullName": "Phạm Hoàng Nam",
+    "className": "65HTTT1",
+    "email": "phamhoangnam04@example.edu.vn",
+    "averageScore": 7.4
+  },
+  {
+    "id": 5,
+    "studentCode": "2351050005",
+    "fullName": "Vũ Khánh Linh",
+    "className": "65HTTT1",
+    "email": "vukhanhlinh05@example.edu.vn",
+    "averageScore": 8.8
+  },
+  {
+    "id": 6,
+    "studentCode": "2351050006",
+    "fullName": "Đỗ Đức Anh",
+    "className": "65HTTT2",
+    "email": "doducanh06@example.edu.vn",
+    "averageScore": 6.8
+  },
+  {
+    "id": 7,
+    "studentCode": "2351050007",
+    "fullName": "Nguyễn Hà My",
+    "className": "65HTTT2",
+    "email": "nguyenhamy07@example.edu.vn",
+    "averageScore": 8.2
+  },
+  {
+    "id": 8,
+    "studentCode": "2351050008",
+    "fullName": "Bùi Quang Huy",
+    "className": "65HTTT2",
+    "email": "buiquanghuy08@example.edu.vn",
+    "averageScore": 7.6
+  },
+  {
+    "id": 9,
+    "studentCode": "2351050009",
+    "fullName": "Hoàng Ngọc Mai",
+    "className": "65HTTT2",
+    "email": "hoangngocmai09@example.edu.vn",
+    "averageScore": 9.3
+  },
+  {
+    "id": 10,
+    "studentCode": "2351050010",
+    "fullName": "Phan Tuấn Kiệt",
+    "className": "65HTTT2",
+    "email": "phantuankiet10@example.edu.vn",
+    "averageScore": 7.1
+  },
+  {
+    "id": 11,
+    "studentCode": "2351050011",
+    "fullName": "Lý Thùy Dương",
+    "className": "65HTTT3",
+    "email": "lythuyduong11@example.edu.vn",
+    "averageScore": 8.7
+  },
+  {
+    "id": 12,
+    "studentCode": "2351050012",
+    "fullName": "Đặng Quốc Bảo",
+    "className": "65HTTT3",
+    "email": "dangquocbao12@example.edu.vn",
+    "averageScore": 7.8
+  },
+  {
+    "id": 13,
+    "studentCode": "2351050013",
+    "fullName": "Nguyễn Phương Thảo",
+    "className": "65HTTT3",
+    "email": "nguyenphuongthao13@example.edu.vn",
+    "averageScore": 9.0
+  },
+  {
+    "id": 14,
+    "studentCode": "2351050014",
+    "fullName": "Trần Đức Minh",
+    "className": "65HTTT3",
+    "email": "tranducminh14@example.edu.vn",
+    "averageScore": 6.5
+  },
+  {
+    "id": 15,
+    "studentCode": "2351050015",
+    "fullName": "Ngô Hải Yến",
+    "className": "65HTTT3",
+    "email": "ngohaiyen15@example.edu.vn",
+    "averageScore": 8.4
+  },
+  {
+    "id": 16,
+    "studentCode": "2351050016",
+    "fullName": "Đinh Công Thành",
+    "className": "65HTTT4",
+    "email": "dinhcongthanh16@example.edu.vn",
+    "averageScore": 7.3
+  },
+  {
+    "id": 17,
+    "studentCode": "2351050017",
+    "fullName": "Phạm Ngọc Hân",
+    "className": "65HTTT4",
+    "email": "phamngochan17@example.edu.vn",
+    "averageScore": 8.9
+  },
+  {
+    "id": 18,
+    "studentCode": "2351050018",
+    "fullName": "Lê Nhật Quang",
+    "className": "65HTTT4",
+    "email": "lenhatquang18@example.edu.vn",
+    "averageScore": 7.0
+  },
+  {
+    "id": 19,
+    "studentCode": "2351050019",
+    "fullName": "Võ Thùy Linh",
+    "className": "65HTTT4",
+    "email": "vothuylinh19@example.edu.vn",
+    "averageScore": 8.1
+  },
+  {
+    "id": 20,
+    "studentCode": "2351050020",
+    "fullName": "Mai Anh Tuấn",
+    "className": "65HTTT4",
+    "email": "maianhtuan20@example.edu.vn",
+    "averageScore": 6.9
+  },
+  {
+    "id": 21,
+    "studentCode": "2351050021",
+    "fullName": "Nguyễn Thu Hà",
+    "className": "65HTTT5",
+    "email": "nguyenthuha21@example.edu.vn",
+    "averageScore": 9.2
+  },
+  {
+    "id": 22,
+    "studentCode": "2351050022",
+    "fullName": "Trương Minh Khang",
+    "className": "65HTTT5",
+    "email": "truongminhkhang22@example.edu.vn",
+    "averageScore": 7.7
+  },
+  {
+    "id": 23,
+    "studentCode": "2351050023",
+    "fullName": "Hồ Khánh Vy",
+    "className": "65HTTT5",
+    "email": "hokhanhvy23@example.edu.vn",
+    "averageScore": 8.5
+  },
+  {
+    "id": 24,
+    "studentCode": "2351050024",
+    "fullName": "Dương Thành Đạt",
+    "className": "65HTTT5",
+    "email": "duongthanhdat24@example.edu.vn",
+    "averageScore": 6.7
+  },
+  {
+    "id": 25,
+    "studentCode": "2351050025",
+    "fullName": "Tạ Bảo Châu",
+    "className": "65HTTT5",
+    "email": "tabaochau25@example.edu.vn",
+    "averageScore": 8.3
+  },
+  {
+    "id": 26,
+    "studentCode": "2351050026",
+    "fullName": "Vũ Minh Quân",
+    "className": "65HTTT6",
+    "email": "vuminhquan26@example.edu.vn",
+    "averageScore": 7.5
+  },
+  {
+    "id": 27,
+    "studentCode": "2351050027",
+    "fullName": "Nguyễn Diệu Linh",
+    "className": "65HTTT6",
+    "email": "nguyendieulinh27@example.edu.vn",
+    "averageScore": 9.4
+  },
+  {
+    "id": 28,
+    "studentCode": "2351050028",
+    "fullName": "Phạm Trung Hiếu",
+    "className": "65HTTT6",
+    "email": "phamtrunghieu28@example.edu.vn",
+    "averageScore": 6.3
+  },
+  {
+    "id": 29,
+    "studentCode": "2351050029",
+    "fullName": "Lê Hoài An",
+    "className": "65HTTT6",
+    "email": "lehoaian29@example.edu.vn",
+    "averageScore": 8.0
+  },
+  {
+    "id": 30,
+    "studentCode": "2351050030",
+    "fullName": "Trần Khôi Nguyên",
+    "className": "65HTTT6",
+    "email": "trankhoinguyen30@example.edu.vn",
+    "averageScore": 7.2
+  }
+]
