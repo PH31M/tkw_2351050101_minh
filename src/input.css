@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/*
+  Variant dark: bật bằng cách thêm class="dark" vào <html> (tay trong
+  DevTools ở tiết này; nút bấm chuyển theme để buổi sau làm). Mọi class
+  dark:* trong file này và trong HTML chỉ có tác dụng khi <html> hoặc một
+  tổ tiên của phần tử có class .dark.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-50: #eff8ff;
   --color-brand-100: #d9eeff;
@@ -11,12 +19,26 @@
   --color-accent-400: #26b6e8;
   --color-accent-500: #007dc3;
 
+  /*
+    Cặp màu light/dark khai báo theo TÊN, không phải đảo ngược tùy hứng:
+    - ink/ink-invert và muted/muted-invert: chữ. Chữ sáng KHÔNG dùng
+      #ffffff thuần — dùng một trắng hơi ngả xanh cùng tông thương hiệu
+      (#e7edf6), dịu mắt hơn khi đọc lâu trên nền tối.
+    - line/line-invert: viền. Ở nền tối, viền còn phải gánh việc mà
+      shadow từng làm (shadow-sm gần như vô hình trên nền tối), nên
+      line-invert được chọn đủ tương phản để tự nó phân tách khối.
+    - surface/surface-dark/surface-dark-alt: nền. Nền tối KHÔNG phải màu
+      đen (#000 làm chữ sáng bị lóa) mà là xanh navy rất tối, cùng tông
+      với brand-900 (#031b3f). surface-dark dùng cho nền trang (<body>),
+      surface-dark-alt sáng hơn một chút dùng cho bề mặt "nổi" lên trên
+      nền trang (card, thanh nav, ô input...) — thay cho shadow.
+  */
   --color-ink: #111928;
-  --color-ink-invert: #ffffff;
+  --color-ink-invert: #e7edf6;
   --color-muted: #6b7280;
-  --color-muted-invert: #d1d5db;
+  --color-muted-invert: #b6c0cf;
   --color-line: #e5e7eb;
-  --color-line-invert: #334155;
+  --color-line-invert: #4d6f96;
   --color-surface: #ffffff;
   --color-surface-alt: #f8fafc;
   --color-surface-dark: #0b1220;
@@ -42,9 +64,8 @@
 
 @layer base {
   body {
+    @apply text-ink bg-surface dark:text-ink-invert dark:bg-surface-dark;
     font-family: var(--font-body);
-    color: var(--color-ink);
-    background: var(--color-surface);
   }
 
   h1,
@@ -54,309 +75,69 @@
   }
 }
 
+/*
+  @layer components — chỉ chứa mẫu LẶP LẠI TỪ 3 LẦN TRỞ LÊN trên toàn bộ
+  3 trang (index.html, pricing.html, contact.html). Đúng 9 component, không
+  hơn: .section .eyebrow .btn .btn-primary .btn-ghost .card .badge
+  .field-label .field-input.
+
+  Mọi bố cục chỉ xuất hiện một lần (hero, dashboard mô phỏng, lưới số liệu,
+  bảng so sánh, khối "sau khi gửi thì sao"...) được viết bằng utility class
+  thẳng trong HTML — sửa ở đâu thấy ngay ở đó, không phải nhảy sang file CSS.
+  Header và footer cũng KHÔNG được trích thành component: chúng bị chép tay
+  ở cả 3 trang. Đây là giới hạn thật của HTML tĩnh, xem ghi chú trong
+  README.md ở mục "Sẽ làm lại nếu có thêm thời gian".
+*/
 @layer components {
   .section {
     @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-wide text-accent-500 dark:text-accent-400;
   }
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-semibold transition-colors;
   }
 
+  /* Nút đặc (fill) bằng màu thương hiệu — chữ trắng trên nền màu đã đủ
+     tương phản ở cả hai theme nên không cần biến thể dark riêng. */
   .btn-primary {
     @apply bg-brand-600 text-white hover:bg-brand-700;
   }
 
-  .btn-secondary {
-    @apply border border-line bg-surface text-brand-700 hover:bg-brand-50;
+  /* Nút viền — nền và chữ đổi theo theme vì chúng đứng trực tiếp trên
+     nền trang, không phải trên một khối màu đặc. */
+  .btn-ghost {
+    @apply border border-line bg-surface text-brand-700 hover:bg-brand-50
+      dark:border-line-invert dark:bg-transparent dark:text-brand-100 dark:hover:bg-surface-dark-alt;
   }
 
-  .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white;
+  /* Ví dụ mẫu của bài: bóng đổ (shadow-sm) gần như vô hình trên nền tối
+     nên bị tắt hẳn (dark:shadow-none) và viền (line-invert) đảm nhận việc
+     phân tách khối thay cho nó. Nền dùng surface-dark-alt — sáng hơn nền
+     trang (surface-dark) một chút để card vẫn đọc là bề mặt "nổi" lên. */
+  .card {
+    @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-sm
+      dark:border-line-invert dark:bg-surface-dark-alt dark:shadow-none;
   }
 
-  .nav-section {
-    @apply border-b border-line bg-surface;
+  /* Badge không có màu nền/chữ cố định trong component — màu được gán
+     bằng utility tại nơi dùng (ví dụ bg-accent-300 text-brand-900), nên
+     phần biến thể dark cũng đi kèm ở đúng nơi dùng đó, không đặt ở đây. */
+  .badge {
+    @apply inline-flex items-center rounded-pill px-3 py-1 text-xs font-bold;
   }
 
-  .nav-container {
-    @apply mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-5;
+  .field-label {
+    @apply block text-sm font-semibold text-ink dark:text-ink-invert;
   }
 
-  .brand-link {
-    @apply inline-flex items-center gap-3 text-xl font-extrabold text-ink;
-  }
-
-  .brand-mark {
-    @apply inline-flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white;
-  }
-
-  .nav-links {
-    @apply hidden items-center gap-8 text-sm font-semibold text-ink lg:flex;
-  }
-
-  .nav-links a,
-  .nav-actions a:not(.btn) {
-    @apply hover:text-brand-600;
-  }
-
-  .nav-actions {
-    @apply flex items-center gap-4 text-sm font-semibold;
-  }
-
-  .eyebrow {
-    @apply text-sm font-bold uppercase tracking-wide text-accent-500;
-  }
-
-  .section-heading {
-    @apply flex flex-col gap-4;
-  }
-
-  .section-stack {
-    @apply flex flex-col gap-10;
-  }
-
-  .hero-content {
-    @apply flex flex-col gap-6;
-  }
-
-  .hero-title {
-    @apply max-w-3xl font-display text-5xl font-extrabold leading-tight text-brand-900 lg:text-6xl;
-  }
-
-  .hero-text {
-    @apply max-w-2xl text-lg leading-8 text-muted;
-  }
-
-  .hero-actions {
-    @apply flex flex-wrap gap-4;
-  }
-
-  .hero-visual {
-    @apply relative flex justify-center rounded-card bg-brand-50 p-6;
-  }
-
-  .dashboard-card {
-    @apply relative flex w-full max-w-md flex-col gap-5 rounded-card border border-line bg-surface p-6 shadow-xl;
-  }
-
-  .dashboard-header {
-    @apply flex items-center justify-between border-b border-line pb-4 text-sm text-muted;
-  }
-
-  .dashboard-header strong {
-    @apply rounded-pill bg-accent-300 px-3 py-1 text-brand-900;
-  }
-
-  .student-list {
-    @apply flex flex-col gap-3;
-  }
-
-  .student-list li {
-    @apply flex items-center justify-between rounded-xl bg-surface-alt px-4 py-3 text-sm;
-  }
-
-  .student-list strong {
-    @apply text-brand-700;
-  }
-
-  .score-badge {
-    @apply rounded-card bg-brand-600 p-5 text-white;
-  }
-
-  .score-badge span {
-    @apply text-sm text-brand-100;
-  }
-
-  .score-badge strong {
-    @apply block text-4xl;
-  }
-
-  .logo-section {
-    @apply py-20 lg:py-28;
-  }
-
-  .logo-list {
-    @apply flex flex-wrap items-center justify-center gap-x-12 gap-y-6 text-center text-xl font-bold text-muted;
-  }
-
-  .section-title {
-    @apply max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 lg:text-4xl;
-  }
-
-  .testimonial-grid {
-    @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3;
-  }
-
-  .pricing-grid {
-    @apply grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3;
-  }
-
-  .feature-grid {
-    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
-  }
-
-  .workflow-grid {
-    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
-  }
-
-  .workflow-grid li {
-    @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-sm;
-  }
-
-  .workflow-step {
-    @apply font-display text-3xl font-extrabold text-brand-600;
-  }
-
-  .workflow-grid h3 {
-    @apply text-lg font-bold text-brand-900;
-  }
-
-  .workflow-grid p {
-    @apply leading-7 text-muted;
-  }
-
-  .feature-grid li,
-  .testimonial-grid li,
-  .pricing-grid article,
-  .faq-list li {
-    @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-sm;
-  }
-
-  .feature-grid h3,
-  .testimonial-grid h3,
-  .pricing-grid h3,
-  .faq-list h3 {
-    @apply text-lg font-bold text-brand-900;
-  }
-
-  .feature-grid p,
-  .testimonial-grid p,
-  .pricing-grid p,
-  .faq-list p {
-    @apply leading-7 text-muted;
-  }
-
-  .stats-section {
-    @apply bg-surface-alt;
-  }
-
-  .stats-list {
-    @apply grid gap-5 rounded-card bg-surface lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line;
-  }
-
-  .stats-list div {
-    @apply flex flex-col gap-2 rounded-card bg-surface p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8;
-  }
-
-  .stats-list dt {
-    @apply order-2 text-sm text-muted;
-  }
-
-  .stats-list dd {
-    @apply font-display text-4xl font-extrabold text-brand-600;
-  }
-
-  .testimonial-grid figure {
-    @apply flex h-full flex-col gap-3;
-  }
-
-  .testimonial-grid blockquote {
-    @apply leading-7 text-ink;
-  }
-
-  .testimonial-grid figcaption {
-    @apply flex flex-col gap-1;
-  }
-
-  .testimonial-grid figcaption span {
-    @apply font-semibold text-brand-900;
-  }
-
-  .testimonial-grid cite {
-    @apply text-sm not-italic text-muted;
-  }
-
-  .pricing-grid > li,
-  .pricing-grid article {
-    @apply h-full;
-  }
-
-  .pricing-grid strong {
-    @apply block text-2xl font-extrabold text-brand-900;
-  }
-
-  .plan-features {
-    @apply flex flex-col gap-2 text-sm leading-6 text-muted;
-  }
-
-  .pricing-grid .btn {
-    @apply mt-auto w-fit;
-  }
-
-  .featured-plan {
-    @apply relative border-brand-600 bg-brand-50 ring-2 ring-brand-600;
-  }
-
-  .plan-badge {
-    @apply absolute -top-3 left-6 rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-white;
-  }
-
-  .faq-section {
-    @apply bg-surface-alt;
-  }
-
-  .faq-layout {
-    @apply grid gap-12 lg:grid-cols-[1fr_1.4fr];
-  }
-
-  .faq-list {
-    @apply grid gap-5;
-  }
-
-  .cta-section {
-    @apply flex flex-col items-center gap-5 text-center;
-  }
-
-  .cta-section h2 {
-    @apply max-w-3xl font-display text-3xl font-extrabold text-brand-900 lg:text-5xl;
-  }
-
-  .cta-section p {
-    @apply max-w-2xl text-lg leading-8 text-muted;
-  }
-
-  .footer-section {
-    @apply mx-auto grid w-full max-w-6xl gap-10 px-5 py-20 text-sm text-muted lg:grid-cols-4 lg:py-28;
-  }
-
-  .footer-brand,
-  .footer-nav,
-  .footer-address {
-    @apply flex flex-col gap-3;
-  }
-
-  .footer-section h3 {
-    @apply text-sm font-bold text-brand-900;
-  }
-
-  .footer-section p {
-    @apply max-w-2xl leading-7;
-  }
-
-  .footer-nav ul {
-    @apply flex flex-col gap-2;
-  }
-
-  .footer-nav a {
-    @apply hover:text-brand-600;
-  }
-
-  .footer-address address {
-    @apply not-italic leading-7;
-  }
-
-  .footer-copyright {
-    @apply lg:col-span-4;
+  .field-input {
+    @apply w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-muted
+      focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100
+      dark:border-line-invert dark:bg-surface-dark-alt dark:text-ink-invert dark:placeholder:text-muted-invert
+      dark:focus:border-accent-400 dark:focus:ring-brand-900;
   }
 }
