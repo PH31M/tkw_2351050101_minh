@@ -9,11 +9,16 @@ export function initNav() {
     return;
   }
 
+  const menuIcon = toggle.querySelector('[data-icon="menu"]');
+  const closeIcon = toggle.querySelector('[data-icon="close"]');
+
   const setOpen = (open) => {
     menu.classList.toggle("hidden", !open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
     document.body.classList.toggle("overflow-hidden", open);
+    menuIcon?.classList.toggle("hidden", open);
+    closeIcon?.classList.toggle("hidden", !open);
   };
 
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";

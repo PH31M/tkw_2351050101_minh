@@ -4,6 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var dark = saved
+                    ? saved === "dark"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+            } catch (error) {
+                // localStorage / matchMedia có thể bị chặn — mặc định vẫn là giao diện sáng.
+            }
+        })();
+    </script>
     <title>Bảng giá - EduTrack</title>
     <meta name="description"
         content="Bảng giá đầy đủ, bảng so sánh tính năng theo từng gói và các câu hỏi thường gặp về thanh toán của EduTrack.">
@@ -18,6 +31,8 @@
 </head>
 
 <body>
+    <div id="nav-sentinel" class="h-px w-full" aria-hidden="true"></div>
+
     <a href="#main"
         class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">Bỏ
         qua đến nội dung chính</a>
@@ -44,15 +59,73 @@
                     <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Liên hệ</a></li>
                 </ul>
 
-                <ul class="flex items-center gap-4 text-sm font-semibold">
-                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
-                    <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
-                </ul>
+                <div class="flex items-center gap-3">
+                    <ul class="hidden items-center gap-4 text-sm font-semibold lg:flex">
+                        <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
+                        <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
+                    </ul>
+
+                    <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Chuyển sang giao diện tối"
+                        class="icon-btn">
+                        <svg data-icon="sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path stroke-linecap="round"
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                        <svg data-icon="moon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                        </svg>
+                    </button>
+
+                    <button type="button" id="nav-toggle" aria-controls="nav-mobile" aria-expanded="false"
+                        aria-label="Mở menu" class="icon-btn lg:hidden">
+                        <svg data-icon="menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                        <svg data-icon="close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
             </nav>
+
+            <div id="nav-mobile" class="hidden border-t border-line dark:border-line-invert lg:hidden">
+                <ul class="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 text-sm font-semibold text-ink dark:text-ink-invert">
+                    <li><a href="index.html#tinh-nang"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Tính năng</a>
+                    </li>
+                    <li><a href="index.html#cach-hoat-dong"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cách hoạt
+                            động</a></li>
+                    <li><a href="index.html#so-lieu"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Số liệu</a>
+                    </li>
+                    <li><a href="index.html#cam-nhan"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cảm nhận</a>
+                    </li>
+                    <li><a href="pricing.html"
+                            class="block rounded-lg px-2 py-2 text-brand-600 dark:text-accent-400" aria-current="page">Bảng
+                            giá</a></li>
+                    <li><a href="contact.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Liên hệ</a>
+                    </li>
+                    <li class="mt-2 border-t border-line pt-3 dark:border-line-invert">
+                        <a href="contact.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Đăng
+                            nhập</a>
+                    </li>
+                    <li><a href="index.html#cta" class="btn btn-primary mt-1 w-full">Dùng thử</a></li>
+                </ul>
+            </div>
         </section>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="section flex flex-col items-center gap-5 text-center" aria-labelledby="pricing-hero-title">
             <p class="eyebrow">Bảng giá</p>
             <h1 id="pricing-hero-title"
@@ -64,8 +137,21 @@
 
         <section id="bang-gia" class="section flex flex-col gap-10" aria-labelledby="bang-gia-title">
             <h2 id="bang-gia-title" class="sr-only">Các gói giá</h2>
-            <ul class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <li>
+
+            <div class="flex items-center justify-center gap-4" role="group" aria-label="Chọn chu kỳ thanh toán">
+                <span class="text-sm font-semibold text-ink dark:text-ink-invert">Theo tháng</span>
+                <button type="button" id="billing-toggle" role="switch" aria-checked="false"
+                    aria-label="Chuyển sang giá theo năm" class="switch group">
+                    <span class="switch-thumb" aria-hidden="true"></span>
+                </button>
+                <span class="text-sm font-semibold text-ink dark:text-ink-invert">
+                    Theo năm
+                    <span class="badge ml-1 bg-accent-300 text-brand-900">Tiết kiệm ~17%</span>
+                </span>
+            </div>
+
+            <ul class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+                <li data-reveal>
                     <article class="card h-full">
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cơ bản</h3>
                         <p class="leading-7 text-muted dark:text-muted-invert">Dành cho một giảng viên quản lý tối đa 3 lớp học phần.</p>
@@ -78,13 +164,17 @@
                         <a href="contact.html" class="btn btn-ghost mt-auto w-fit">Chọn gói Cơ bản</a>
                     </article>
                 </li>
-                <li>
+                <li data-reveal>
                     <article class="card relative h-full border-brand-600 dark:border-accent-400 bg-brand-50 dark:bg-surface-dark-alt ring-2 ring-brand-600 dark:ring-accent-400">
                         <span class="badge absolute -top-3 left-6 bg-brand-600 text-white">Được chọn nhiều nhất</span>
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Khoa</h3>
                         <p class="leading-7 text-muted dark:text-muted-invert">Dành cho nhóm giảng viên cần dùng chung danh sách sinh viên
                             và điểm trung bình.</p>
-                        <strong class="block text-2xl font-extrabold text-brand-900 dark:text-ink-invert">199.000đ / tháng</strong>
+                        <p class="flex flex-wrap items-baseline gap-1">
+                            <strong data-price data-monthly="199000" data-yearly="1990000"
+                                class="text-2xl font-extrabold text-brand-900 dark:text-ink-invert">199.000 ₫</strong>
+                            <span data-price-period class="text-sm font-semibold text-muted dark:text-muted-invert">/ tháng</span>
+                        </p>
                         <ul class="flex flex-col gap-2 text-sm leading-6 text-muted dark:text-muted-invert" aria-label="Quyền lợi gói Khoa">
                             <li>Danh sách dùng chung cho giảng viên</li>
                             <li>Ghi nhận lịch sử chỉnh sửa</li>
@@ -94,7 +184,7 @@
                         <a href="contact.html" class="btn btn-primary mt-auto w-fit">Chọn gói Khoa</a>
                     </article>
                 </li>
-                <li>
+                <li data-reveal>
                     <article class="card h-full">
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Trường</h3>
                         <p class="leading-7 text-muted dark:text-muted-invert">Dành cho nhiều khoa cần phân quyền giảng viên, trợ giảng và
@@ -120,7 +210,7 @@
                 <p class="max-w-2xl leading-7 text-muted dark:text-muted-invert">Cuộn ngang trên màn hình nhỏ để xem đủ ba cột.</p>
             </div>
 
-            <div class="overflow-x-auto rounded-card border border-line dark:border-line-invert bg-surface dark:bg-surface-dark-alt">
+            <div class="overflow-x-auto rounded-card border border-line dark:border-line-invert bg-surface dark:bg-surface-dark-alt" data-reveal>
                 <table class="w-full min-w-[640px] border-collapse text-left text-sm">
                     <caption class="sr-only">Bảng so sánh tính năng giữa gói Cơ bản, Khoa và Trường</caption>
                     <thead>
@@ -198,27 +288,70 @@
                         class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
                         Trước khi chọn gói, giảng viên thường hỏi.</h2>
                 </div>
-                <ul class="grid gap-5">
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Thanh toán bằng hình thức nào?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Gói Khoa thanh toán hằng tháng qua chuyển khoản hoặc thẻ.
-                            Gói Trường thanh toán theo hợp đồng làm việc trực tiếp với phòng đào tạo.</p>
-                    </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Có xuất hóa đơn cho khoa hoặc trường không?
+                <ul class="grid gap-4" data-faq data-reveal>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-thanh-toan-panel-1" id="faq-thanh-toan-trigger-1">
+                                <span>Thanh toán bằng hình thức nào?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
                         </h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Có. Gói Khoa và Trường đều xuất hóa đơn giá trị gia tăng theo
-                            thông tin đơn vị sử dụng.</p>
+                        <div id="faq-thanh-toan-panel-1" role="region" aria-labelledby="faq-thanh-toan-trigger-1"
+                            class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Gói Khoa thanh toán hằng tháng qua chuyển khoản hoặc thẻ. Gói Trường thanh toán theo hợp đồng làm việc trực tiếp với phòng đào tạo.</p>
+                        </div>
                     </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Đổi gói giữa chừng có mất phí không?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Nâng gói bất kỳ lúc nào và chỉ trả phần chênh lệch cho thời
-                            gian còn lại của tháng. Hạ gói áp dụng từ chu kỳ thanh toán tiếp theo.</p>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-thanh-toan-panel-2" id="faq-thanh-toan-trigger-2">
+                                <span>Có xuất hóa đơn cho khoa hoặc trường không?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-thanh-toan-panel-2" role="region" aria-labelledby="faq-thanh-toan-trigger-2"
+                            class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Có. Gói Khoa và Trường đều xuất hóa đơn giá trị gia tăng theo thông tin đơn vị sử dụng.</p>
+                        </div>
                     </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Hủy gói có được hoàn tiền không?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Có thể hủy bất kỳ lúc nào. Phần thời gian chưa sử dụng trong
-                            tháng hiện tại được hoàn lại theo tỷ lệ ngày còn lại.</p>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-thanh-toan-panel-3" id="faq-thanh-toan-trigger-3">
+                                <span>Đổi gói giữa chừng có mất phí không?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-thanh-toan-panel-3" role="region" aria-labelledby="faq-thanh-toan-trigger-3"
+                            class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Nâng gói bất kỳ lúc nào và chỉ trả phần chênh lệch cho thời gian còn lại của tháng. Hạ gói áp dụng từ chu kỳ thanh toán tiếp theo.</p>
+                        </div>
+                    </li>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-thanh-toan-panel-4" id="faq-thanh-toan-trigger-4">
+                                <span>Hủy gói có được hoàn tiền không?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-thanh-toan-panel-4" role="region" aria-labelledby="faq-thanh-toan-trigger-4"
+                            class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Có thể hủy bất kỳ lúc nào. Phần thời gian chưa sử dụng trong tháng hiện tại được hoàn lại theo tỷ lệ ngày còn lại.</p>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -281,6 +414,15 @@
             <p class="lg:col-span-4">© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
         </section>
     </footer>
+
+    <button type="button" id="nut-len-dau" aria-label="Lên đầu trang"
+        class="fixed bottom-6 right-5 z-40 grid size-12 place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-lg transition-opacity duration-300 pointer-events-none hover:bg-brand-700 [&.is-visible]:pointer-events-auto [&.is-visible]:opacity-100">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>

@@ -4,6 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var dark = saved
+                    ? saved === "dark"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+            } catch (error) {
+                // localStorage / matchMedia có thể bị chặn — mặc định vẫn là giao diện sáng.
+            }
+        })();
+    </script>
     <title>Liên hệ - EduTrack</title>
     <meta name="description"
         content="Gửi yêu cầu tư vấn EduTrack, xem thông tin liên hệ trực tiếp và quy trình xử lý sau khi gửi form.">
@@ -18,6 +31,8 @@
 </head>
 
 <body>
+    <div id="nav-sentinel" class="h-px w-full" aria-hidden="true"></div>
+
     <a href="#main"
         class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">Bỏ
         qua đến nội dung chính</a>
@@ -44,15 +59,73 @@
                     <li><a href="contact.html" class="text-brand-600 dark:text-accent-400" aria-current="page">Liên hệ</a></li>
                 </ul>
 
-                <ul class="flex items-center gap-4 text-sm font-semibold">
-                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
-                    <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
-                </ul>
+                <div class="flex items-center gap-3">
+                    <ul class="hidden items-center gap-4 text-sm font-semibold lg:flex">
+                        <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
+                        <li><a href="index.html#cta" class="btn btn-primary">Dùng thử</a></li>
+                    </ul>
+
+                    <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Chuyển sang giao diện tối"
+                        class="icon-btn">
+                        <svg data-icon="sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path stroke-linecap="round"
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                        <svg data-icon="moon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                        </svg>
+                    </button>
+
+                    <button type="button" id="nav-toggle" aria-controls="nav-mobile" aria-expanded="false"
+                        aria-label="Mở menu" class="icon-btn lg:hidden">
+                        <svg data-icon="menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                        <svg data-icon="close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
             </nav>
+
+            <div id="nav-mobile" class="hidden border-t border-line dark:border-line-invert lg:hidden">
+                <ul class="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 text-sm font-semibold text-ink dark:text-ink-invert">
+                    <li><a href="index.html#tinh-nang"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Tính năng</a>
+                    </li>
+                    <li><a href="index.html#cach-hoat-dong"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cách hoạt
+                            động</a></li>
+                    <li><a href="index.html#so-lieu"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Số liệu</a>
+                    </li>
+                    <li><a href="index.html#cam-nhan"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cảm nhận</a>
+                    </li>
+                    <li><a href="pricing.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Bảng giá</a>
+                    </li>
+                    <li><a href="contact.html"
+                            class="block rounded-lg px-2 py-2 text-brand-600 dark:text-accent-400" aria-current="page">Liên
+                            hệ</a></li>
+                    <li class="mt-2 border-t border-line pt-3 dark:border-line-invert">
+                        <a href="contact.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Đăng
+                            nhập</a>
+                    </li>
+                    <li><a href="index.html#cta" class="btn btn-primary mt-1 w-full">Dùng thử</a></li>
+                </ul>
+            </div>
         </section>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="section flex flex-col items-center gap-5 text-center" aria-labelledby="contact-hero-title">
             <p class="eyebrow">Liên hệ</p>
             <h1 id="contact-hero-title"
@@ -65,7 +138,7 @@
         <section id="lien-he" class="section" aria-labelledby="lien-he-title">
             <h2 id="lien-he-title" class="sr-only">Form liên hệ và thông tin liên hệ</h2>
             <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-                <form class="card gap-5" novalidate>
+                <form class="card gap-5" novalidate data-reveal>
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="ho-ten" class="field-label">Họ và tên</label>
@@ -103,21 +176,21 @@
                 </form>
 
                 <div class="flex flex-col gap-6">
-                    <div class="card">
+                    <div class="card" data-reveal>
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Địa chỉ</h3>
                         <address class="not-italic leading-7 text-muted dark:text-muted-invert">
                             Khoa CNTT, Trường Đại học Thủy lợi<br>
                             175 Tây Sơn, Đống Đa, Hà Nội
                         </address>
                     </div>
-                    <div class="card">
+                    <div class="card" data-reveal>
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Email &amp; điện thoại</h3>
                         <p class="leading-7 text-muted dark:text-muted-invert">
                             <a href="mailto:hotro@edutrack.vn" class="text-brand-700 dark:text-accent-300 hover:text-brand-600 dark:hover:text-accent-300">hotro@edutrack.vn</a><br>
                             <a href="tel:+842438631504" class="text-brand-700 dark:text-accent-300 hover:text-brand-600 dark:hover:text-accent-300">(024) 3863 1504</a>
                         </p>
                     </div>
-                    <div class="card">
+                    <div class="card" data-reveal>
                         <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Giờ hỗ trợ</h3>
                         <p class="leading-7 text-muted dark:text-muted-invert">Thứ 2 - Thứ 6, 8:00 - 17:00. Ngoài giờ này, gửi form và đội
                             ngũ EduTrack sẽ phản hồi vào ngày làm việc tiếp theo.</p>
@@ -134,19 +207,19 @@
                     Ba bước từ lúc gửi form đến khi có tài khoản dùng thử.</h2>
             </div>
             <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="badge w-fit bg-accent-300 text-brand-900">Trong 24 giờ</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Xác nhận yêu cầu</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Đội ngũ EduTrack đọc nội dung bạn gửi và trả lời qua email để xác
                         nhận đã nhận được yêu cầu.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="badge w-fit bg-accent-300 text-brand-900">1 - 2 ngày làm việc</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Trao đổi nhu cầu</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Gọi hoặc nhắn tin ngắn để hiểu quy mô lớp, số giảng viên dùng
                         chung và gói phù hợp nhất.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="badge w-fit bg-accent-300 text-brand-900">Sau khi thống nhất gói</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cấp tài khoản dùng thử</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Bạn nhận thông tin đăng nhập và bắt đầu nhập danh sách lớp học
@@ -204,6 +277,15 @@
             <p class="lg:col-span-4">© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
         </section>
     </footer>
+
+    <button type="button" id="nut-len-dau" aria-label="Lên đầu trang"
+        class="fixed bottom-6 right-5 z-40 grid size-12 place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-lg transition-opacity duration-300 pointer-events-none hover:bg-brand-700 [&.is-visible]:pointer-events-auto [&.is-visible]:opacity-100">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>
