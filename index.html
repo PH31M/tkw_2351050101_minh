@@ -4,6 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var dark = saved
+                    ? saved === "dark"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+            } catch (error) {
+                // localStorage / matchMedia có thể bị chặn — mặc định vẫn là giao diện sáng.
+            }
+        })();
+    </script>
     <title>EduTrack - Phần Mềm Quản Lý Sinh Viên</title>
     <meta name="description"
         content="EduTrack giúp giảng viên quản lý danh sách sinh viên, cập nhật điểm, tìm kiếm hồ sơ và xem điểm trung bình trong một giao diện rõ ràng.">
@@ -18,6 +31,8 @@
 </head>
 
 <body>
+    <div id="nav-sentinel" class="h-px w-full" aria-hidden="true"></div>
+
     <a href="#main"
         class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-pill focus:bg-brand-900 focus:px-4 focus:py-2 focus:text-white">Bỏ
         qua đến nội dung chính</a>
@@ -44,15 +59,73 @@
                     <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Liên hệ</a></li>
                 </ul>
 
-                <ul class="flex items-center gap-4 text-sm font-semibold">
-                    <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
-                    <li><a href="#cta" class="btn btn-primary">Dùng thử</a></li>
-                </ul>
+                <div class="flex items-center gap-3">
+                    <ul class="hidden items-center gap-4 text-sm font-semibold lg:flex">
+                        <li><a href="contact.html" class="hover:text-brand-600 dark:hover:text-accent-300">Đăng nhập</a></li>
+                        <li><a href="#cta" class="btn btn-primary">Dùng thử</a></li>
+                    </ul>
+
+                    <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Chuyển sang giao diện tối"
+                        class="icon-btn">
+                        <svg data-icon="sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path stroke-linecap="round"
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                        </svg>
+                        <svg data-icon="moon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                        </svg>
+                    </button>
+
+                    <button type="button" id="nav-toggle" aria-controls="nav-mobile" aria-expanded="false"
+                        aria-label="Mở menu" class="icon-btn lg:hidden">
+                        <svg data-icon="menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                        <svg data-icon="close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
             </nav>
+
+            <div id="nav-mobile" class="hidden border-t border-line dark:border-line-invert lg:hidden">
+                <ul class="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 text-sm font-semibold text-ink dark:text-ink-invert">
+                    <li><a href="#tinh-nang"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Tính năng</a>
+                    </li>
+                    <li><a href="#cach-hoat-dong"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cách hoạt
+                            động</a></li>
+                    <li><a href="#so-lieu"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Số liệu</a>
+                    </li>
+                    <li><a href="#cam-nhan"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Cảm nhận</a>
+                    </li>
+                    <li><a href="pricing.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Bảng giá</a>
+                    </li>
+                    <li><a href="contact.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Liên hệ</a>
+                    </li>
+                    <li class="mt-2 border-t border-line pt-3 dark:border-line-invert">
+                        <a href="contact.html"
+                            class="block rounded-lg px-2 py-2 hover:bg-surface-alt dark:hover:bg-surface-dark-alt">Đăng
+                            nhập</a>
+                    </li>
+                    <li><a href="#cta" class="btn btn-primary mt-1 w-full">Dùng thử</a></li>
+                </ul>
+            </div>
         </section>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16" aria-labelledby="hero-title">
             <div class="flex flex-col gap-6">
                 <p class="eyebrow">Quản lý sinh viên dành cho giảng viên</p>
@@ -120,19 +193,19 @@
                     Ba bước để đưa danh sách lớp vào đúng quy trình.</h2>
             </div>
             <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="font-display text-3xl font-extrabold text-brand-600 dark:text-accent-400" aria-hidden="true">01</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Tạo danh sách lớp</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Thêm sinh viên hoặc nhập danh sách lớp học phần để có dữ liệu
                         thống nhất ngay từ đầu.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="font-display text-3xl font-extrabold text-brand-600 dark:text-accent-400" aria-hidden="true">02</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cập nhật hồ sơ và điểm</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Tìm đúng sinh viên, sửa thông tin khi cần và ghi nhận điểm ngay
                         trong cùng một danh sách.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="font-display text-3xl font-extrabold text-brand-600 dark:text-accent-400" aria-hidden="true">03</span>
                     <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Theo dõi kết quả</h3>
                     <p class="leading-7 text-muted dark:text-muted-invert">Xem điểm trung bình tức thì để xác định sinh viên cần hỗ trợ
@@ -149,7 +222,7 @@
                     Những việc giảng viên làm mỗi tuần, đưa vào một màn hình.</h2>
             </div>
             <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 dark:bg-surface-dark-alt text-brand-600 dark:text-accent-400">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             aria-hidden="true">
@@ -161,7 +234,7 @@
                     <p class="leading-7 text-muted dark:text-muted-invert">Thêm sinh viên mới, sửa thông tin sai và xóa hồ sơ trùng mà không
                         phải mở nhiều file Excel.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 dark:bg-surface-dark-alt text-brand-600 dark:text-accent-400">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             aria-hidden="true">
@@ -173,7 +246,7 @@
                     <p class="leading-7 text-muted dark:text-muted-invert">Nhập mã sinh viên, họ tên hoặc lớp để tìm đúng hồ sơ trước khi
                         nhập điểm hoặc cập nhật dữ liệu.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 dark:bg-surface-dark-alt text-brand-600 dark:text-accent-400">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             aria-hidden="true">
@@ -185,7 +258,7 @@
                     <p class="leading-7 text-muted dark:text-muted-invert">Điểm trung bình hiển thị ngay trong danh sách để giảng viên phát
                         hiện sinh viên cần hỗ trợ sớm.</p>
                 </li>
-                <li class="card">
+                <li class="card" data-reveal>
                     <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 dark:bg-surface-dark-alt text-brand-600 dark:text-accent-400">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             aria-hidden="true">
@@ -208,19 +281,19 @@
                     Thiết kế cho lớp học đông và lịch chấm điểm dày.</h2>
             </div>
             <dl class="grid gap-5 rounded-card bg-surface dark:bg-surface-dark-alt lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line lg:dark:divide-line-invert">
-                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8">
+                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8" data-reveal>
                     <dt class="order-2 text-sm text-muted dark:text-muted-invert">Thời gian tìm hồ sơ</dt>
                     <dd class="font-display text-4xl font-extrabold text-brand-600 dark:text-accent-400">3 giây</dd>
                 </div>
-                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8">
+                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8" data-reveal>
                     <dt class="order-2 text-sm text-muted dark:text-muted-invert">Hồ sơ quản lý trong một khoa</dt>
                     <dd class="font-display text-4xl font-extrabold text-brand-600 dark:text-accent-400">500+</dd>
                 </div>
-                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8">
+                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8" data-reveal>
                     <dt class="order-2 text-sm text-muted dark:text-muted-invert">Nghiệp vụ cốt lõi</dt>
                     <dd class="font-display text-4xl font-extrabold text-brand-600 dark:text-accent-400">4 thao tác</dd>
                 </div>
-                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8">
+                <div class="flex flex-col gap-2 rounded-card bg-surface dark:bg-surface-dark-alt p-6 text-center lg:rounded-none lg:bg-transparent lg:px-6 lg:py-8" data-reveal>
                     <dt class="order-2 text-sm text-muted dark:text-muted-invert">Dữ liệu nằm trong hệ thống</dt>
                     <dd class="font-display text-4xl font-extrabold text-brand-600 dark:text-accent-400">0 file rời</dd>
                 </div>
@@ -234,39 +307,59 @@
                     class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
                     Phản hồi từ người trực tiếp quản lý lớp.</h2>
             </div>
-            <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <li class="card h-full">
-                    <figure class="flex h-full flex-col gap-3">
-                        <blockquote class="leading-7 text-ink dark:text-ink-invert">"Tôi cần biết nhanh sinh viên nào đang dưới 5.0 trước
-                            buổi cố vấn. Bảng điểm trung bình trên danh sách giúp tôi không phải lọc thủ công."
-                        </blockquote>
-                        <figcaption class="flex flex-col gap-1">
-                            <span class="font-semibold text-brand-900 dark:text-ink-invert">ThS. Lan Anh</span>
-                            <cite class="text-sm not-italic text-muted dark:text-muted-invert">Cố vấn học tập ngành CNTT</cite>
-                        </figcaption>
-                    </figure>
-                </li>
-                <li class="card h-full">
-                    <figure class="flex h-full flex-col gap-3">
-                        <blockquote class="leading-7 text-ink dark:text-ink-invert">"Khi sinh viên đổi lớp học phần, tôi sửa hồ sơ ngay
-                            tại danh sách. Không còn cảnh gửi lại ba phiên bản file cho trợ giảng."</blockquote>
-                        <figcaption class="flex flex-col gap-1">
-                            <span class="font-semibold text-brand-900 dark:text-ink-invert">Thầy Quốc Bảo</span>
-                            <cite class="text-sm not-italic text-muted dark:text-muted-invert">Giảng viên lập trình web</cite>
-                        </figcaption>
-                    </figure>
-                </li>
-                <li class="card h-full">
-                    <figure class="flex h-full flex-col gap-3">
-                        <blockquote class="leading-7 text-ink dark:text-ink-invert">"Phần tìm kiếm theo mã sinh viên là thứ tôi dùng
-                            nhiều nhất trong tuần nhập điểm giữa kỳ."</blockquote>
-                        <figcaption class="flex flex-col gap-1">
-                            <span class="font-semibold text-brand-900 dark:text-ink-invert">Cô Mỹ Hạnh</span>
-                            <cite class="text-sm not-italic text-muted dark:text-muted-invert">Thư ký khoa</cite>
-                        </figcaption>
-                    </figure>
-                </li>
-            </ul>
+            <div data-slider data-reveal class="mx-auto w-full max-w-2xl">
+                <div class="overflow-hidden rounded-card">
+                    <ul data-slider-track class="flex transition-transform duration-500 ease-out">
+                        <li class="w-full shrink-0 px-1">
+                            <figure class="card h-full">
+                                <blockquote class="leading-7 text-ink dark:text-ink-invert">"Tôi cần biết nhanh sinh viên nào đang dưới
+                                    5.0 trước buổi cố vấn. Bảng điểm trung bình trên danh sách giúp tôi không phải lọc thủ
+                                    công."</blockquote>
+                                <figcaption class="flex flex-col gap-1">
+                                    <span class="font-semibold text-brand-900 dark:text-ink-invert">ThS. Lan Anh</span>
+                                    <cite class="text-sm not-italic text-muted dark:text-muted-invert">Cố vấn học tập ngành CNTT</cite>
+                                </figcaption>
+                            </figure>
+                        </li>
+                        <li class="w-full shrink-0 px-1">
+                            <figure class="card h-full">
+                                <blockquote class="leading-7 text-ink dark:text-ink-invert">"Khi sinh viên đổi lớp học phần, tôi sửa hồ
+                                    sơ ngay tại danh sách. Không còn cảnh gửi lại ba phiên bản file cho trợ giảng."</blockquote>
+                                <figcaption class="flex flex-col gap-1">
+                                    <span class="font-semibold text-brand-900 dark:text-ink-invert">Thầy Quốc Bảo</span>
+                                    <cite class="text-sm not-italic text-muted dark:text-muted-invert">Giảng viên lập trình web</cite>
+                                </figcaption>
+                            </figure>
+                        </li>
+                        <li class="w-full shrink-0 px-1">
+                            <figure class="card h-full">
+                                <blockquote class="leading-7 text-ink dark:text-ink-invert">"Phần tìm kiếm theo mã sinh viên là thứ tôi
+                                    dùng nhiều nhất trong tuần nhập điểm giữa kỳ."</blockquote>
+                                <figcaption class="flex flex-col gap-1">
+                                    <span class="font-semibold text-brand-900 dark:text-ink-invert">Cô Mỹ Hạnh</span>
+                                    <cite class="text-sm not-italic text-muted dark:text-muted-invert">Thư ký khoa</cite>
+                                </figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 flex items-center justify-center gap-6">
+                    <button type="button" data-slider-prev class="icon-btn" aria-label="Cảm nhận trước">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" />
+                        </svg>
+                    </button>
+                    <div data-slider-dots class="flex items-center gap-2" role="tablist" aria-label="Chọn cảm nhận"></div>
+                    <button type="button" data-slider-next class="icon-btn" aria-label="Cảm nhận kế tiếp">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </section>
 
         <section id="faq" class="section bg-surface-alt dark:bg-surface-dark-alt" aria-labelledby="faq-title">
@@ -277,39 +370,96 @@
                         class="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-900 dark:text-ink-invert lg:text-4xl">
                         Sáu câu hỏi giảng viên thường hỏi trước khi dùng.</h2>
                 </div>
-                <ul class="grid gap-5">
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">EduTrack có thay Excel hoàn toàn không?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Có thể thay cho việc quản lý danh sách và điểm trung bình
-                            hằng ngày. Nếu khoa vẫn cần nộp file, hệ thống có thể xuất dữ liệu để đối chiếu.</p>
-                    </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Tôi có thể tìm sinh viên bằng thông tin nào?
+                <ul class="grid gap-4" data-faq data-reveal>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-1" id="faq-trigger-1">
+                                <span>EduTrack có thay Excel hoàn toàn không?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
                         </h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Giảng viên có thể tìm bằng mã sinh viên, họ tên hoặc lớp học
-                            phần để mở đúng hồ sơ trước khi sửa dữ liệu.</p>
+                        <div id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Có thể thay cho việc quản lý danh sách và điểm trung bình hằng ngày. Nếu khoa vẫn cần nộp file, hệ thống có thể xuất dữ liệu để đối chiếu.</p>
+                        </div>
                     </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Điểm trung bình được tính ở đâu?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Điểm trung bình hiển thị ngay trong danh sách sinh viên,
-                            giúp giảng viên nhìn thấy kết quả mà không cần tạo công thức riêng.</p>
-                    </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Nếu nhập sai thông tin sinh viên thì xử lý thế
-                            nào?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Giảng viên mở hồ sơ, sửa trường bị sai và lưu lại. Hệ thống
-                            giữ thời điểm cập nhật để biết bản ghi đã được chỉnh lúc nào.</p>
-                    </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Gói miễn phí có đủ làm bài thực hành không?
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-2" id="faq-trigger-2">
+                                <span>Tôi có thể tìm sinh viên bằng thông tin nào?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
                         </h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Có. Gói Cơ bản đủ cho bài thực hành gồm danh sách sinh viên,
-                            thêm, sửa, xóa, tìm kiếm và xem điểm trung bình.</p>
+                        <div id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Giảng viên có thể tìm bằng mã sinh viên, họ tên hoặc lớp học phần để mở đúng hồ sơ trước khi sửa dữ liệu.</p>
+                        </div>
                     </li>
-                    <li class="card">
-                        <h3 class="text-lg font-bold text-brand-900 dark:text-ink-invert">Cài đặt mất bao lâu?</h3>
-                        <p class="leading-7 text-muted dark:text-muted-invert">Bản giao diện tĩnh mở được ngay trong trình duyệt. Khi nối
-                            backend, giảng viên có thể dùng thử sau khi tạo tài khoản và nhập danh sách lớp.</p>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-3" id="faq-trigger-3">
+                                <span>Điểm trung bình được tính ở đâu?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Điểm trung bình hiển thị ngay trong danh sách sinh viên, giúp giảng viên nhìn thấy kết quả mà không cần tạo công thức riêng.</p>
+                        </div>
+                    </li>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-4" id="faq-trigger-4">
+                                <span>Nếu nhập sai thông tin sinh viên thì xử lý thế nào?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Giảng viên mở hồ sơ, sửa trường bị sai và lưu lại. Hệ thống giữ thời điểm cập nhật để biết bản ghi đã được chỉnh lúc nào.</p>
+                        </div>
+                    </li>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-5" id="faq-trigger-5">
+                                <span>Gói miễn phí có đủ làm bài thực hành không?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Có. Gói Cơ bản đủ cho bài thực hành gồm danh sách sinh viên, thêm, sửa, xóa, tìm kiếm và xem điểm trung bình.</p>
+                        </div>
+                    </li>
+                    <li class="card gap-0 p-0">
+                        <h3>
+                            <button type="button" class="faq-trigger group" data-faq-trigger aria-expanded="false"
+                                aria-controls="faq-panel-6" id="faq-trigger-6">
+                                <span>Cài đặt mất bao lâu?</span>
+                                <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-aria-expanded:rotate-180 dark:text-muted-invert"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-6" role="region" aria-labelledby="faq-trigger-6" class="faq-panel" hidden>
+                            <p class="leading-7 text-muted dark:text-muted-invert">Bản giao diện tĩnh mở được ngay trong trình duyệt. Khi nối backend, giảng viên có thể dùng thử sau khi tạo tài khoản và nhập danh sách lớp.</p>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -372,6 +522,15 @@
             <p class="lg:col-span-4">© 2026 EduTrack. Bài thực hành Thiết kế Web - Khoa CNTT.</p>
         </section>
     </footer>
+
+    <button type="button" id="nut-len-dau" aria-label="Lên đầu trang"
+        class="fixed bottom-6 right-5 z-40 grid size-12 place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-lg transition-opacity duration-300 pointer-events-none hover:bg-brand-700 [&.is-visible]:pointer-events-auto [&.is-visible]:opacity-100">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>
